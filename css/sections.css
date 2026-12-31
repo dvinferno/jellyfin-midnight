@@ -1,6 +1,5 @@
 /* Midnight 0.4 — native home rows only. Keep the hero and row order intact. */
 #homeTab .sections {
-    --mid-radius: clamp(12px, 1vw, 18px);
     --mid-row-space: clamp(24px, 2.2vw, 44px);
 }
 #homeTab .sections .verticalSection:has(> .sectionTitleContainer, > .sectionTitle):has(.itemsContainer .card) {
@@ -14,7 +13,7 @@
     letter-spacing: -.032em;
     line-height: 1.22;
     color: #f5f5f7;
-    text-shadow: 0 1px 6px #0009;
+    text-shadow: 0 1px 6px var(--mid-tint);
 }
 #homeTab .sections .sectionTitleTextButton {
     border-radius: 12px;
@@ -31,13 +30,13 @@
 }
 #homeTab .sections .itemsContainer .cardImageContainer {
     overflow: hidden;
-    box-shadow: 0 4px 12px #0003;
+    box-shadow: 0 4px 12px hsl(225 60% 5% / .33);
 }
 #homeTab .sections .itemsContainer .cardText {
     font-family: var(--syn-nav-font);
     letter-spacing: -.012em;
-    text-align: start;
-    text-shadow: 0 1px 4px #000b;
+    text-align: start !important;
+    text-shadow: 0 1px 4px var(--mid-tint);
 }
 #homeTab .sections .itemsContainer .cardText-first {
     color: #f5f5f7 !important;
@@ -45,8 +44,9 @@
     margin-top: 7px;
 }
 #homeTab .sections .itemsContainer .cardText-secondary {
-    color: #c6cad4 !important;
-    font-size: .88em;
+    color: var(--mid-dim) !important;
+    font-size: max(.85rem, .88em);
+    font-weight: 500;
 }
 #homeTab .sections .itemsContainer .itemProgressBar {
     height: 4px;
@@ -54,7 +54,7 @@
     overflow: hidden;
 }
 #homeTab .sections .itemsContainer .itemProgressBarForeground {
-    background: linear-gradient(90deg, #9864f7, #22d3ee) !important;
+    background: var(--mid-accent) !important;
 }
 #homeTab .sections :is(.sectionTitleTextButton, .cardOverlayButton, .cardImageContainer):focus-visible {
     outline: 2px solid var(--syn-nav-focus);
@@ -68,3 +68,9 @@
         scale: 1.018;
     }
 }
+
+#homeTab .sections .cardTextCentered > .textActionButton {
+    text-align: start !important;
+    font-weight: inherit;
+}
+#homeTab .sections .sectionTitleTextButton { white-space: nowrap; }

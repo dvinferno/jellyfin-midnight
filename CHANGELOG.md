@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.0
+- Add shared item detail styles, glass actions, track selectors, keyboard focus and a blue-violet progress accent.
+- Align desktop hero and home captions. Keep slide transitions grouped and eliminate independent logo and artwork animations.
+- Include a generic social preview and optional HTML head tags.
+
 ## 0.6.0
 - Share the navigation glass treatment with Play, Info and Favorite in Media Bar.
 - Refine synopsis typography, metadata spacing, star and age rating styling.

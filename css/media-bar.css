@@ -36,13 +36,13 @@
 #slides-container .slide-content :is(.plot, .tagline, .info-container, .misc-info,
     .date, .runTime, .genre, .spec-line, .spec-label, .spec-value, .age-rating, .play-button, .action-label) {
     font-family: var(--syn-nav-font) !important;
-    text-shadow: 0 1px 4px rgb(0 0 0 / 65%);
+    text-shadow: 0 1px 4px var(--mid-tint);
 }
 #slides-container .slide-content .plot {
     color: #eef0f6 !important;
     max-width: 64ch;
     font-size: clamp(.94rem, .9vw, 1.1rem);
-    font-weight: 400;
+    font-weight: 500;
     line-height: 1.42;
     letter-spacing: -.01em;
 }
@@ -92,7 +92,7 @@
     -webkit-backdrop-filter: var(--mid-glass-filter) !important;
     backdrop-filter: var(--mid-glass-filter) !important;
     box-shadow: var(--mid-glass-shadow) !important;
-    text-shadow: 0 1px 4px rgb(0 0 0 / 70%);
+    text-shadow: 0 1px 4px var(--mid-tint);
     transition: background-color 160ms ease, border-color 160ms ease;
 }
 #slides-container .button-container .play-button {
@@ -129,4 +129,21 @@
         -webkit-backdrop-filter: none !important;
         backdrop-filter: none !important;
     }
+}
+
+/* Align the desktop hero with Jellyfin's native padded rows. */
+@media (min-width: 1200px) {
+    #slides-container { --slideshow-gutter: var(--line-padding, 3vw); }
+}
+#slides-container .button-container :is(button, a, .action-label) {
+    white-space: nowrap !important;
+}
+#slides-container .slide {
+    transition-timing-function: cubic-bezier(.42,0,.58,1);
+}
+#slides-container .slide :is(.logo.animate, .backdrop.animate) {
+    animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+    #slides-container :is(.slide, .video-container) { transition: none !important; }
 }

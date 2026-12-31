@@ -2,7 +2,13 @@
 :root {
     --syn-nav-font: -apple-system, BlinkMacSystemFont, "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
     --syn-nav-bg: rgba(11, 16, 32, .14);
-    --syn-nav-text: #e8ebf5;
+    --syn-nav-text: hsl(225 40% 94%);
+    --mid-fg: hsl(225 40% 97%);
+    --mid-dim: hsl(225 24% 81%);
+    --mid-tint: hsl(225 62% 7% / .68);
+    --mid-panel: hsl(225 34% 12% / .68);
+    --mid-accent: linear-gradient(105deg, #aa5cc3, #a85dc4 8%, #9167cc 25%, #557fd5 50%, #199cdb 75%, #02a3dc 92%, #00a4dc);
+    --mid-radius: clamp(12px, 1vw, 18px);
     --syn-nav-hover: rgba(168, 121, 255, .18);
     --syn-nav-active: rgba(168, 121, 255, .24);
     --syn-nav-radius: 22px;
@@ -11,10 +17,12 @@
     --syn-nav-focus: #22d3ee;
     --mid-glass-sheen: linear-gradient(160deg,
         rgba(255,255,255,.13) 0%,
+        rgba(255,255,255,.115) 14%,
         rgba(255,255,255,.035) 45%,
+        rgba(11,16,32,.068) 82%,
         rgba(11,16,32,.08) 100%);
     --mid-glass-filter: blur(12px) saturate(155%);
     --mid-glass-shadow: inset 0 1px 0 rgba(255,255,255,.23),
         inset 0 -1px 0 rgba(255,255,255,.06),
-        0 5px 20px rgba(0,0,0,.14);
+        0 5px 20px rgba(5,10,25,.28);
 }

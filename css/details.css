@@ -1,0 +1,107 @@
+/* Midnight • Jellyfin Web item detail pages.
+   Keep Jellyfin's artwork, visibility, playback handlers and track selectors. */
+#itemDetailPage {
+    --mid-head: clamp(1.25rem, 1.55vw, 1.75rem);
+}
+#itemDetailPage :is(.nameContainer, .sectionTitle, .overview, .itemDetailsGroup,
+    .detailTrackSelect, .mediaInfoItem, .cardText, .listItemBody, .detailButton) {
+    font-family: var(--syn-nav-font) !important;
+}
+#itemDetailPage .nameContainer :is(h1, .itemName) {
+    font-size: clamp(1.65rem, 3vw, 3.25rem);
+    font-weight: 700;
+    letter-spacing: -.035em;
+    line-height: 1.12;
+    text-wrap: balance;
+    text-shadow: 0 2px 12px var(--mid-tint);
+}
+#itemDetailPage .detailRibbon {
+    background: var(--mid-panel) !important;
+    color: var(--mid-fg);
+}
+#itemDetailPage .overview {
+    max-inline-size: 68ch;
+    font-size: clamp(1rem, 1.1vw, 1.13rem);
+    line-height: 1.55;
+    font-weight: 500;
+    color: var(--mid-fg);
+}
+#itemDetailPage :is(.mediaInfoItem, .cardText-secondary, .listItemBodyText-secondary, .itemDetailsGroup) {
+    color: var(--mid-dim);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+}
+#itemDetailPage .mediaInfoOfficialRating {
+    border: 1px solid var(--syn-nav-border);
+    border-radius: .38em;
+    padding: .1em .42em;
+    font-weight: 600;
+}
+
+/* Wrap complete actions when the row is narrow. Preserve state colors. */
+#itemDetailPage .mainDetailButtons {
+    flex-wrap: wrap;
+    gap: .45rem;
+    align-items: center;
+}
+#itemDetailPage :is(.detailButton, .detailButton-content, .sectionTitleTextButton) {
+    white-space: nowrap !important;
+    font-weight: 600;
+}
+#itemDetailPage .mainDetailButtons .detailButton {
+    flex-shrink: 0;
+    border-radius: 999px !important;
+    background: var(--mid-glass-sheen), var(--syn-nav-bg) !important;
+    border: 1px solid var(--syn-nav-border);
+    box-shadow: var(--mid-glass-shadow);
+    text-shadow: 0 1px 4px var(--mid-tint);
+}
+#itemDetailPage .mainDetailButtons :is(.btnPlay, .btnReplay, .btnPlayTrailer) {
+    -webkit-backdrop-filter: var(--mid-glass-filter);
+    backdrop-filter: var(--mid-glass-filter);
+}
+#itemDetailPage .mainDetailButtons .btnPlay {
+    border-color: #61c9ee;
+    background: var(--mid-glass-sheen), hsl(225 60% 22% / .65) !important;
+    color: var(--mid-fg);
+}
+#itemDetailPage .detailTrackSelect {
+    background-color: var(--mid-panel);
+    border: 1px solid var(--syn-nav-border);
+    border-radius: 12px;
+    font-weight: 500;
+}
+#itemDetailPage .sectionTitle {
+    color: var(--mid-fg);
+    font-size: var(--mid-head);
+    font-weight: 650;
+    letter-spacing: -.03em;
+}
+#itemDetailPage .detailVerticalSection { margin-block-end: clamp(1.5rem, 2vw, 2.75rem); }
+#itemDetailPage .card:not(.personCard, [data-type="Person"]) :is(.cardPadder, .cardImageContainer, .cardOverlayContainer),
+#itemDetailPage .listItemImage:not(.listItemImage-round) {
+    border-radius: var(--mid-radius) !important;
+}
+#itemDetailPage .itemProgressBarForeground { background: var(--mid-accent) !important; }
+@media (hover:hover) {
+    #itemDetailPage .mainDetailButtons .detailButton:hover {
+        background-color: var(--syn-nav-hover) !important;
+        border-color: var(--syn-nav-focus);
+    }
+}
+:is(#itemDetailPage, #homeTab, #slides-container, .MuiAppBar-root) :focus-visible {
+    outline: 3px solid var(--syn-nav-focus) !important;
+    outline-offset: 2px;
+}
+@media (forced-colors: active) {
+    :is(#itemDetailPage, #homeTab, #slides-container, .MuiAppBar-root) :focus-visible {
+        outline-color: Highlight !important;
+    }
+}
+@media (prefers-reduced-transparency: reduce) {
+    #itemDetailPage .mainDetailButtons .detailButton, #itemDetailPage .detailRibbon {
+        background: hsl(225 34% 12%) !important;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+}
