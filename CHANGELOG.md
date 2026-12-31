@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.0
+- Compact the desktop artwork area and align actions and synopsis with the title.
+- Keep native mobile poster placement and wrap controls as whole buttons.
+- Adapt navigation, home headings, Media Bar and track controls for touch screens.
+
 ## 0.7.0
 - Add shared item detail styles, glass actions, track selectors, keyboard focus and a blue-violet progress accent.
 - Align desktop hero and home captions. Keep slide transitions grouped and eliminate independent logo and artwork animations.

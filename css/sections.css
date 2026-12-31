@@ -74,3 +74,20 @@
     font-weight: inherit;
 }
 #homeTab .sections .sectionTitleTextButton { white-space: nowrap; }
+
+@media (max-width: 48rem) {
+    #homeTab .sections .sectionTitle {
+        font-size: clamp(1.1rem, 4.7vw, 1.35rem) !important;
+    }
+    #homeTab .sections .sectionTitleTextButton {
+        min-height: 44px;
+        max-width: 100%;
+        white-space: nowrap;
+    }
+    #homeTab .sections .sectionTitleTextButton .sectionTitle {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    #homeTab .sections .itemsContainer .cardText { font-weight: 500; }
+}

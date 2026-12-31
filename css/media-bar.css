@@ -147,3 +147,22 @@
 @media (prefers-reduced-motion: reduce) {
     #slides-container :is(.slide, .video-container) { transition: none !important; }
 }
+
+@media (max-width: 64rem), (pointer: coarse) {
+    #slides-container .slide-content :is(.info-container, .misc-info, .button-container) {
+        box-sizing: border-box;
+        max-width: 100%;
+        min-width: 0;
+        flex-wrap: wrap;
+    }
+    #slides-container .button-container :is(.play-button, .detail-button, .favorite-button) {
+        min-width: 44px;
+        min-height: 44px;
+        flex-shrink: 0;
+    }
+    #slides-container .button-container { gap: 8px; }
+    #slides-container .slide-content .plot { overflow-wrap: anywhere; }
+}
+@media (max-height: 30rem) and (orientation: landscape) {
+    #slides-container .slide-content .plot { -webkit-line-clamp: 2; line-clamp: 2; }
+}

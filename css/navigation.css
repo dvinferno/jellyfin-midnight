@@ -149,3 +149,20 @@ a.MuiButton-root:first-child:is([href="#/"], [href="#/home"], :has(.MuiButton-st
         flex: 0 0 auto !important;
     }
 }
+
+@media (max-width: 64rem), (pointer: coarse) {
+    .MuiAppBar-root .MuiToolbar-root:first-of-type:not(:empty),
+    .skinHeader:not(.osdHeader) .headerTop {
+        padding-block: 2px !important;
+        margin-left: max(6px, env(safe-area-inset-left, 0px)) !important;
+        margin-right: max(6px, env(safe-area-inset-right, 0px)) !important;
+    }
+    .MuiAppBar-root .MuiToolbar-root:first-of-type :is(.MuiButton-root, .MuiIconButton-root),
+    .skinHeader .headerTabs .emby-tab-button {
+        min-height: 44px !important;
+        box-sizing: border-box;
+    }
+    .MuiAppBar-root .MuiToolbar-root:first-of-type > .MuiStack-root {
+        min-width: 0;
+    }
+}

@@ -51,3 +51,7 @@ If it is empty, inspect the CSS network request and look for CDN, caching, conte
 ## Roadmap
 
 Login → player → mobile refinements.
+
+## Responsive checks
+
+The two-column detail view applies to desktop layout from 64rem. Phones retain Jellyfin's own mobile poster. Test Jellyfin Web at 320px, 390px, tablet widths and landscape. Check a long title, all playback actions, subtitle selection, Media Bar, the navigation overflow menu and horizontal home rows. Check keyboard focus after rotating. Actual frame rate depends on the device and enabled plugins.

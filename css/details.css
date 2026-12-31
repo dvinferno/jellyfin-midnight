@@ -105,3 +105,133 @@
         backdrop-filter: none;
     }
 }
+
+/* Keep the native mobile poster inside infoWrapper. Only reposition the
+   standalone poster when the desktop template has room for two columns. */
+@media (min-width: 64rem) {
+    .layout-desktop #itemDetailPage {
+        --mid-edge: 3vw;
+        --mid-poster: clamp(14rem, 18vw, 21rem);
+        --mid-gap: clamp(2rem, 3vw, 4rem);
+        --mid-stage: clamp(14rem, 28vh, 21rem);
+    }
+    .layout-desktop #itemDetailPage > .itemBackdrop {
+        box-sizing: border-box;
+        height: var(--mid-stage) !important;
+        min-height: 0 !important;
+        padding-block: 0 !important;
+        background-color: hsl(225 32% 10% / .45);
+    }
+    .layout-desktop #itemDetailPage > .detailLogo {
+        position: absolute !important;
+        inset: auto !important;
+        inset-block-start: 5.25rem !important;
+        inset-inline-start: calc(var(--mid-edge) + var(--mid-poster) + var(--mid-gap)) !important;
+        margin: 0 !important;
+        width: min(42vw, 26rem) !important;
+        height: calc(var(--mid-stage) - 6.5rem) !important;
+        background-size: contain !important;
+        background-position: left center !important;
+    }
+    .layout-desktop #itemDetailPage:dir(rtl) > .detailLogo {
+        background-position: right center !important;
+    }
+    .layout-desktop #itemDetailPage .detailPagePrimaryContainer {
+        display: grid;
+        grid-template-columns: var(--mid-poster) minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+        gap: 1.25rem var(--mid-gap);
+        box-sizing: border-box;
+        padding-inline: var(--mid-edge) !important;
+        margin-inline: 0 !important;
+    }
+    .layout-desktop #itemDetailPage .detailPagePrimaryContainer > .detailImageContainer.hide-mobile {
+        grid-area: 1 / 1 / 3 / 2;
+        position: relative !important;
+        inset: auto !important;
+        align-self: start;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    .layout-desktop #itemDetailPage .detailRibbon,
+    .layout-desktop #itemDetailPage .detailPagePrimaryContent {
+        grid-column: 2;
+        min-width: 0;
+        width: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    .layout-desktop #itemDetailPage .detailRibbon {
+        grid-row: 1;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        justify-content: flex-start !important;
+        gap: .85rem;
+        background: transparent !important;
+    }
+    .layout-desktop #itemDetailPage .detailPagePrimaryContent { grid-row: 2; }
+    .layout-desktop #itemDetailPage .detailRibbon :is(.infoWrapper, .mainDetailButtons) {
+        flex: 0 1 auto;
+        margin: 0 !important;
+        padding: 0 !important;
+        justify-content: flex-start !important;
+        max-width: 100%;
+    }
+}
+
+#itemDetailPage :is(.infoWrapper, .nameContainer, .itemMiscInfo, .mainDetailButtons, .detailTrackSelect) {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    box-sizing: border-box;
+}
+#itemDetailPage :is(.itemName, .nameContainer h1, .overview, .itemDetailsGroup) {
+    overflow-wrap: anywhere;
+}
+#itemDetailPage .itemMiscInfo { flex-wrap: wrap; }
+@media (max-width: 64rem), (pointer: coarse) {
+    #itemDetailPage .mainDetailButtons {
+        flex-wrap: wrap !important;
+        gap: 8px;
+        height: auto !important;
+    }
+    #itemDetailPage .mainDetailButtons .detailButton {
+        box-sizing: border-box;
+        min-width: 44px !important;
+        min-height: 44px !important;
+        margin: 0 !important;
+    }
+    #itemDetailPage .detailTrackSelect { min-height: 44px; }
+}
+@media (max-width: 48rem) {
+    #itemDetailPage .detailRibbon {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        height: auto !important;
+        gap: .75rem;
+        padding-block: 1rem !important;
+    }
+    #itemDetailPage .mainDetailButtons {
+        width: 100% !important;
+        margin-inline: 0 !important;
+        justify-content: center !important;
+    }
+    #itemDetailPage .nameContainer :is(h1, .itemName) {
+        font-size: clamp(1.35rem, 5.5vw, 2rem) !important;
+        white-space: normal !important;
+        line-height: 1.15;
+    }
+    #itemDetailPage .overview { font-size: 1rem; line-height: 1.5; }
+    #itemDetailPage .mediaInfoItem { font-size: .875rem; }
+}
+
+@media (max-width: 48rem) {
+    #itemDetailPage .trackSelections { flex-wrap: wrap !important; }
+    #itemDetailPage .trackSelectionFieldContainer {
+        box-sizing: border-box;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        flex-basis: 100%;
+    }
+    #itemDetailPage .detailTrackSelect { width: 100% !important; }
+}
