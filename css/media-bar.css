@@ -28,3 +28,105 @@
 #homeTab .sections:has(#slides-container) .verticalSection:not(:has(#slides-container)):has(.itemsContainer .card) {
     background-color: var(--mid-home-bg) !important;
 }
+
+/* Featured text. Keep the plugin's artwork, responsive line limits and icons. */
+#slides-container {
+    --slideshow-font: var(--syn-nav-font);
+}
+#slides-container .slide-content :is(.plot, .tagline, .info-container, .misc-info,
+    .date, .runTime, .genre, .spec-line, .spec-label, .spec-value, .age-rating, .play-button, .action-label) {
+    font-family: var(--syn-nav-font) !important;
+    text-shadow: 0 1px 4px rgb(0 0 0 / 65%);
+}
+#slides-container .slide-content .plot {
+    color: #eef0f6 !important;
+    max-width: 64ch;
+    font-size: clamp(.94rem, .9vw, 1.1rem);
+    font-weight: 400;
+    line-height: 1.42;
+    letter-spacing: -.01em;
+}
+#slides-container .slide-content .tagline {
+    font-weight: 600;
+    letter-spacing: -.02em;
+}
+#slides-container .slide-content :is(.info-container, .misc-info, .date, .runTime, .genre, .spec-line) {
+    font-size: clamp(.8rem, .78vw, .94rem);
+    font-weight: 500;
+    letter-spacing: .01em !important;
+    text-transform: none !important;
+    color: #f5f5f7;
+    font-variant-numeric: tabular-nums;
+}
+#slides-container .slide-content .misc-info {
+    gap: .35em .65em;
+}
+#slides-container .slide-content :is(.age-rating, .spec-cert) {
+    padding: .1em .42em;
+    border-radius: .4em;
+    border: 1px solid rgb(255 255 255 / 44%);
+    background: rgb(8 9 13 / 32%);
+    color: white;
+    font-size: .86em;
+    letter-spacing: .025em;
+    font-weight: 600;
+}
+#slides-container .slide-content .community-rating-star {
+    color: #ffcf68;
+}
+
+#slides-container.layout-marquee .slide-content .spec-item {
+    padding-inline: .62em;
+}
+#slides-container.layout-marquee .slide-content .spec-item:first-child {
+    padding-inline-start: 0;
+}
+
+/* Share the toolbar's glass material without touching playback or icon glyphs. */
+#slides-container .button-container :is(.play-button, .detail-button, .favorite-button) {
+    box-sizing: border-box;
+    border-radius: 999px !important;
+    color: #fff !important;
+    background: var(--mid-glass-sheen), var(--syn-nav-bg) !important;
+    border: 1px solid var(--syn-nav-border) !important;
+    -webkit-backdrop-filter: var(--mid-glass-filter) !important;
+    backdrop-filter: var(--mid-glass-filter) !important;
+    box-shadow: var(--mid-glass-shadow) !important;
+    text-shadow: 0 1px 4px rgb(0 0 0 / 70%);
+    transition: background-color 160ms ease, border-color 160ms ease;
+}
+#slides-container .button-container .play-button {
+    padding-inline: 1.25em;
+    font-weight: 650;
+    letter-spacing: -.015em;
+}
+#slides-container .button-container .favorite-button:is(.favorited, [aria-pressed="true"]) {
+    color: #ff7488 !important;
+    border-color: rgb(255 116 136 / 65%) !important;
+}
+@media (hover: hover) {
+    #slides-container .button-container :is(.play-button, .detail-button, .favorite-button):hover {
+        background-color: rgb(255 255 255 / 19%) !important;
+        border-color: rgb(255 255 255 / 58%) !important;
+    }
+}
+#slides-container .button-container :is(.play-button, .detail-button, .favorite-button):focus-visible {
+    outline: 3px solid var(--syn-nav-focus) !important;
+    outline-offset: 2px;
+}
+@media (max-width: 600px), (max-height: 600px) {
+    #slides-container .slide-content .plot { font-size: .9rem; line-height: 1.3; }
+    #slides-container .button-container .play-button { padding-inline: .9em; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #slides-container .button-container :is(.play-button, .detail-button, .favorite-button) {
+        transition: none;
+    }
+}
+@media (prefers-reduced-transparency: reduce) {
+    #slides-container .button-container :is(.play-button, .detail-button, .favorite-button) {
+        background: #151c32 !important;
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+    }
+}

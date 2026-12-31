@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.0
+- Share the navigation glass treatment with Play, Info and Favorite in Media Bar.
+- Refine synopsis typography, metadata spacing, star and age rating styling.
+- Preserve the existing home fade, saved-heart state, and keyboard focus.
+
 ## 0.5.0
 - Fade slide artwork and trailers to midnight before the first homepage row. Preserve controls and section order.
 

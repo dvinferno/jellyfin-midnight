@@ -21,18 +21,13 @@
     margin: 8px clamp(8px, 1.5vw, 24px) 4px !important;
     padding: 6px 12px !important;
     /* A very light tint and a soft specular highlight let the artwork show through. */
-    background: linear-gradient(160deg,
-        rgba(255,255,255,.13) 0%,
-        rgba(255,255,255,.035) 45%,
-        rgba(11,16,32,.08) 100%),
+    background: var(--mid-glass-sheen),
         var(--syn-nav-bg) !important;
     border: 1px solid var(--syn-nav-border) !important;
     border-radius: var(--syn-nav-radius) !important;
-    -webkit-backdrop-filter: blur(12px) saturate(155%) !important;
-    backdrop-filter: blur(12px) saturate(155%) !important;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.23),
-        inset 0 -1px 0 rgba(255,255,255,.06),
-        0 5px 20px rgba(0,0,0,.14) !important;
+    -webkit-backdrop-filter: var(--mid-glass-filter) !important;
+    backdrop-filter: var(--mid-glass-filter) !important;
+    box-shadow: var(--mid-glass-shadow) !important;
 }
 
 /* Nav pills, retaining all existing icons and links. */
