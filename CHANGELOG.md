@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.13.0
+- Align Search text, selection and keyboard focus with Seerr.
+- Increase playback progress contrast and add percentage badges to in-progress cards.
+- Hide the video player's Bookmark and Favorite buttons.
+- Style the account menu and personal settings.
+
+
 ## 0.12.0
 - Style player action sheets including subtitle, audio and playback settings.
 - Square the Search field and center the Seerr icon.

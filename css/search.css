@@ -15,6 +15,8 @@
     backdrop-filter: var(--mid-glass-filter);
 }
 #searchPage .searchFieldsInner:focus-within {
+    outline: 3px solid var(--syn-nav-focus);
+    outline-offset: 2px;
     border-color: var(--syn-nav-focus);
     box-shadow: 0 0 0 3px hsl(195 86% 55% / .22), var(--mid-glass-shadow);
 }
@@ -26,10 +28,14 @@
 }
 #searchPage .searchFieldsInner .inputContainer {
     position: relative;
+    display: flex;
+    align-items: center;
+    height: 44px;
     min-width: 0;
     margin: 0 !important;
     padding-block: 0 !important;
 }
+#searchPage .searchFieldsInner label[for="searchTextInput"]:empty { display: none !important; }
 #searchPage .searchFieldsInner { align-items: center !important; }
 #searchPage .searchFieldsInner .searchfields-icon {
     display: grid;
@@ -62,15 +68,19 @@
 #searchPage #searchTextInput {
     box-sizing: border-box;
     width: 100%;
+    display: block;
+    height: 44px !important;
     min-height: 44px;
+    text-indent: 0 !important;
     margin: 0 !important;
+    padding-inline-start: 0 !important;
     padding-block: 0 !important;
     border-radius: 0 !important;
     border: 0 !important;
     background: transparent !important;
     color: var(--mid-fg);
     caret-color: var(--syn-nav-focus);
-    font: 550 max(16px, 1.05rem)/1.4 var(--syn-nav-font);
+    font: 550 max(16px, 1.05rem)/1.25 var(--syn-nav-font) !important;
 }
 #searchPage #searchTextInput::placeholder { color: var(--mid-dim); opacity: 1; }
 #searchPage .searchSuggestionsList {
@@ -108,11 +118,21 @@
 #searchPage .card :is(.cardScalable,.cardPadder,.cardContent,.cardImageContainer,.cardOverlayContainer,.cardImage) {
     border-radius: var(--mid-radius) !important;
 }
-#searchPage :focus-visible { outline: 3px solid var(--syn-nav-focus) !important; outline-offset: 2px; }
+#searchPage :focus-visible:not(#searchTextInput) { outline: 3px solid var(--syn-nav-focus) !important; outline-offset: 2px; }
 @media (prefers-reduced-transparency: reduce) {
     #searchPage .searchFieldsInner, #searchPage .searchSuggestionsList .button-link {
         background: hsl(225 40% 9%);
         -webkit-backdrop-filter: none;
         backdrop-filter: none;
     }
+}
+
+/* One continuous focus perimeter encloses the magnifier, query and Seerr. */
+#searchPage .searchFieldsInner:focus-within #searchTextInput:focus {
+    outline-color: transparent !important;
+    box-shadow: none !important;
+}
+#searchPage #searchTextInput::selection { color: white; background: #5744a5; }
+@media (forced-colors: active) {
+    #searchPage .searchFieldsInner:focus-within { outline-color: Highlight; }
 }

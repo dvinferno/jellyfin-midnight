@@ -167,3 +167,8 @@ body:has(#videoOsdPage:not(.hide):not([aria-hidden="true"])) .actionSheet :focus
         backdrop-filter: none;
     }
 }
+
+/* Hide only the two transport actions. Keep favorites and bookmarks elsewhere. */
+#videoOsdPage .videoOsdBottom .buttons :is(.btnUserRating, #jeBookmarkBtn) {
+    display: none !important;
+}

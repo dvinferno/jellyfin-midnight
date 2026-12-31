@@ -1,10 +1,47 @@
-/* Midnight 0.12 | Replace the previous JavaScript Injector entry.
+/* Midnight 0.13 | Replace the previous JavaScript Injector entry.
    No external dependencies. Menu positioning works without Enhanced. */
 (() => {
     'use strict';
     const key = Symbol.for('midnight.controls.v11');
     if (window[key]) return;
     window[key] = true;
+    // Mirror the native playback percentage. Avoid timers and live TV bars.
+    const barSelector = '.itemProgressBarForeground';
+    function markProgress(fill) {
+        const bar = fill.parentElement;
+        if (!bar?.classList.contains('itemProgressBar')) return;
+        const width = fill.style.width;
+        const value = width.endsWith('%') ? Number.parseFloat(width) : NaN;
+        if (value > 0 && value < 100 && bar.closest('.card') &&
+            !bar.closest('[data-automode]') && !fill.classList.contains('itemProgressBarForeground-recording')) {
+            bar.dataset.midPercent = Math.min(99, Math.max(1, Math.round(value))) + '%';
+        } else delete bar.dataset.midPercent;
+    }
+    const observed = new WeakSet();
+    function trackProgress(fill) {
+        markProgress(fill);
+        if (observed.has(fill)) return;
+        observed.add(fill);
+        new MutationObserver(() => markProgress(fill)).observe(fill, {
+            attributes: true, attributeFilter: ['style']
+        });
+    }
+    function scanProgress(node) {
+        if (node.nodeType !== 1) return;
+        if (node.matches(barSelector)) trackProgress(node);
+        else node.querySelectorAll(barSelector).forEach(trackProgress);
+    }
+    scanProgress(document.documentElement);
+    const progressUpdates = new MutationObserver(records => {
+        for (const record of records) {
+            if (record.target.dataset?.midPercent && !record.target.querySelector(barSelector) &&
+                record.target.classList.contains('itemProgressBar')) delete record.target.dataset.midPercent;
+            record.addedNodes.forEach(scanProgress);
+        }
+    });
+    progressUpdates.observe(document.documentElement, {
+        childList: true, subtree: true
+    });
     // Continue Watching uses the signed-in Jellyfin client's read-only resume list.
     // The native Home row takes priority, even if it loads after ours.
     let host, owner, client, rail, ticket = 0, timer;
@@ -45,6 +82,7 @@
         const pct = Math.min(100, Math.max(0, Number(data.PlayedPercentage ??
             (item.RunTimeTicks ? 100 * data.PlaybackPositionTicks / item.RunTimeTicks : 0)) || 0));
         const progress = document.createElement('span');
+        if (pct > 0 && pct < 100) art.dataset.midPercent = Math.min(99, Math.max(1, Math.round(pct))) + '%';
         progress.style.width = pct + '%';
         art.append(progress);
         link.append(art);

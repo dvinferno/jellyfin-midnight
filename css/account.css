@@ -1,0 +1,104 @@
+/* Personal preferences and the avatar menu only. */
+#app-user-menu .MuiPaper-root {
+    min-width: min(16rem, 88vw);
+    max-width: min(25rem, 92vw);
+    max-height: min(82dvh, 44rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    color: var(--mid-fg);
+    background: var(--mid-glass-sheen), hsl(225 40% 8% / .88);
+    border: 1px solid var(--syn-nav-border);
+    border-radius: 22px;
+    box-shadow: var(--mid-glass-shadow);
+    -webkit-backdrop-filter: var(--mid-glass-filter);
+    backdrop-filter: var(--mid-glass-filter);
+}
+#app-user-menu .MuiMenu-list { padding: 6px; }
+#app-user-menu :is(.MuiMenuItem-root, [role="menuitem"]) {
+    min-height: 46px;
+    padding-inline: 14px;
+    border-radius: 15px;
+    white-space: nowrap;
+}
+#app-user-menu :is(.MuiListItemText-primary, .MuiMenuItem-root),
+#myPreferencesMenuPage .listItemBodyText {
+    font: 550 1rem/1.4 var(--syn-nav-font);
+    color: var(--mid-fg);
+}
+#app-user-menu .MuiListItemIcon-root,
+#myPreferencesMenuPage .listItemIcon { color: var(--mid-dim); }
+#app-user-menu .MuiDivider-root { border-color: var(--syn-nav-border); margin-inline: 14px; }
+#app-user-menu [role="menuitem"]:is(:hover, :focus-visible, .Mui-focusVisible),
+#myPreferencesMenuPage .listItem-border:is(:hover, :focus-visible) {
+    background-color: var(--syn-nav-hover) !important;
+}
+#app-user-menu [role="menuitem"]:is(:hover,:focus-visible) .MuiListItemIcon-root,
+#myPreferencesMenuPage .listItem-border:is(:hover,:focus-visible) .listItemIcon {
+    color: var(--syn-nav-focus);
+}
+.userPreferencesPage {
+    font-family: var(--syn-nav-font);
+    color: var(--mid-fg);
+}
+.userPreferencesPage :is(.settingsContainer, .readOnlyContent) {
+    max-width: 54rem;
+    margin-inline: auto;
+    box-sizing: border-box;
+}
+.userPreferencesPage :is(.sectionTitle, .MuiTypography-h5, .MuiTypography-h6) {
+    font-family: var(--syn-nav-font);
+    font-weight: 650;
+    letter-spacing: -.025em;
+    color: var(--mid-fg);
+}
+#myPreferencesMenuPage .readOnlyContent > .verticalSection {
+    padding: clamp(10px, 1.5vw, 22px);
+    margin-bottom: 1.25rem;
+    background: var(--mid-glass-sheen), var(--mid-panel);
+    border: 1px solid var(--syn-nav-border);
+    border-radius: 22px;
+    box-shadow: var(--mid-glass-shadow);
+}
+#myPreferencesMenuPage .listItem-border {
+    border: 0 !important;
+    border-radius: 14px;
+}
+#myPreferencesMenuPage .listItem { min-height: 48px; }
+.userPreferencesPage :is(.fieldDescription, .MuiFormHelperText-root) {
+    color: var(--mid-dim);
+    font: 500 .9rem/1.5 var(--syn-nav-font);
+}
+.userPreferencesPage :is(.emby-input,.emby-select,.MuiOutlinedInput-root) {
+    box-sizing: border-box;
+    min-height: 44px;
+    max-width: 100%;
+    background-color: var(--mid-panel);
+    border-radius: 13px;
+    color: var(--mid-fg);
+    font-family: var(--syn-nav-font);
+}
+.userPreferencesPage :is(.MuiButton-root, .emby-button[type="submit"]) {
+    min-height: 44px;
+    border-radius: 99px;
+    text-transform: none;
+    white-space: nowrap;
+    font-family: var(--syn-nav-font);
+    font-weight: 650;
+}
+.userPreferencesPage button[type="submit"]:enabled {
+    color: var(--mid-fg);
+    border: 1px solid var(--syn-nav-focus);
+    background: var(--mid-glass-sheen), hsl(225 60% 22% / .8);
+}
+.userPreferencesPage .MuiSwitch-switchBase.Mui-checked { color: var(--syn-nav-focus); }
+:is(#app-user-menu, .userPreferencesPage) :focus-visible {
+    outline: 3px solid var(--syn-nav-focus) !important;
+    outline-offset: -3px;
+}
+@media (prefers-reduced-transparency: reduce) {
+    #app-user-menu .MuiPaper-root, #myPreferencesMenuPage .readOnlyContent > .verticalSection {
+        background: hsl(225 40% 9%);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+}

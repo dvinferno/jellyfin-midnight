@@ -54,3 +54,39 @@
 @media (max-width: 42rem) {
     .mid-resume-card { flex-basis: min(70vw, 18rem); }
 }
+
+/* Match both resume rails and Jellyfin's inline progress markup.
+   Live/recording indicators follow their own clock. */
+:is(#homeTab, #itemDetailPage, #searchPage, .libraryPage) .card .itemProgressBar:not([data-automode]):has(> .itemProgressBarForeground:not(.itemProgressBarForeground-recording)),
+.mid-resume-art::after {
+    height: 7px !important;
+    background: hsl(225 36% 6% / .93) !important;
+    box-shadow: 0 -1px 0 hsl(225 48% 90% / .33), 0 -3px 10px var(--mid-tint);
+    border-radius: 999px;
+}
+:is(#homeTab, #itemDetailPage, #searchPage, .libraryPage) .card .itemProgressBar:not([data-automode]) > .itemProgressBarForeground:not(.itemProgressBarForeground-recording),
+.mid-resume-art span {
+    height: 7px;
+    background: var(--mid-accent) !important;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .4), inset -2px 0 0 #adf1ff;
+    border-radius: 999px;
+}
+:is(#homeTab, #itemDetailPage, #searchPage, .libraryPage) .card .itemProgressBar[data-mid-percent] {
+    overflow: visible !important;
+}
+.itemProgressBar[data-mid-percent]::before, .mid-resume-art[data-mid-percent]::before {
+    content: attr(data-mid-percent);
+    pointer-events: none;
+    position: absolute;
+    z-index: 2;
+    inset-inline-end: 7px;
+    bottom: 12px;
+    background: hsl(225 50% 7% / .92);
+    color: var(--mid-fg);
+    font: 650 .8rem/1.2 var(--syn-nav-font);
+    font-variant-numeric: tabular-nums;
+    padding: .24em .55em;
+    border: 1px solid var(--syn-nav-border);
+    border-radius: 999px;
+    box-shadow: 0 2px 6px var(--mid-tint);
+}
