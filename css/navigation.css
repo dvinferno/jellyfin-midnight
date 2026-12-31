@@ -1,0 +1,94 @@
+/* Midnight Navigation v0.2.0 — Jellyfin 12 Modern layout.
+ * Retains native links, icons and built-in responsive overflow.
+ * The Legacy layout gets a light styling fallback.
+ */
+
+/* Keep the empty player app bar untouched. */
+.MuiAppBar-root:has(> .MuiToolbar-root:first-of-type:not(:empty)) {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Main toolbar, not the library's secondary toolbar. */
+.MuiAppBar-root .MuiToolbar-root:first-of-type:not(:empty),
+.skinHeader:not(.osdHeader) .headerTop {
+    box-sizing: border-box !important;
+    width: auto !important;
+    min-width: 0;
+    min-height: 48px !important;
+    margin: 8px clamp(8px, 1.5vw, 24px) 4px !important;
+    padding: 6px 12px !important;
+    background: var(--syn-nav-bg) !important;
+    border: 1px solid var(--syn-nav-border) !important;
+    border-radius: var(--syn-nav-radius) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(125%);
+    backdrop-filter: blur(16px) saturate(125%);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .18) !important;
+}
+
+/* Nav pills, retaining all existing icons and links. */
+.MuiAppBar-root .MuiToolbar-root:first-of-type .MuiButton-root,
+.skinHeader .headerTabs .emby-tab-button {
+    font-family: var(--syn-nav-font) !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    letter-spacing: -.2px !important;
+    text-transform: none !important;
+    white-space: nowrap;
+    color: var(--syn-nav-text) !important;
+    border-radius: var(--syn-tab-radius) !important;
+    padding: 6px 9px !important;
+    min-height: 34px;
+    background-color: rgba(255, 255, 255, .045) !important;
+    transition: background-color 160ms ease, color 160ms ease;
+}
+
+/* The Requests plugin's link can be an ordinary anchor. */
+.MuiAppBar-root .MuiToolbar-root:first-of-type a:not(.MuiIconButton-root) {
+    font-family: var(--syn-nav-font) !important;
+}
+
+.MuiAppBar-root .MuiToolbar-root:first-of-type .MuiButton-root:hover,
+.skinHeader .headerTabs .emby-tab-button:hover {
+    background-color: var(--syn-nav-hover) !important;
+    color: #fff !important;
+}
+
+.MuiAppBar-root .MuiToolbar-root:first-of-type .MuiButton-root[aria-current="page"],
+.MuiAppBar-root .MuiToolbar-root:first-of-type .MuiButton-root.Mui-selected,
+.skinHeader .headerTabs .emby-tab-button-active {
+    background-color: var(--syn-nav-active) !important;
+    color: #f3ebff !important;
+}
+
+.MuiAppBar-root .MuiToolbar-root:first-of-type .MuiIconButton-root {
+    border-radius: var(--syn-tab-radius) !important;
+}
+
+.MuiAppBar-root .MuiToolbar-root:first-of-type :is(.MuiButton-root, .MuiIconButton-root):focus-visible,
+.skinHeader .headerTabs .emby-tab-button:focus-visible {
+    outline: 2px solid var(--syn-nav-focus);
+    outline-offset: 2px;
+}
+
+/* Preserve the app's responsive menu; don't hide any entries. */
+@media (max-width: 1100px) {
+    .MuiAppBar-root .MuiToolbar-root:first-of-type:not(:empty),
+    .skinHeader:not(.osdHeader) .headerTop {
+        margin-inline: 6px !important;
+        padding-inline: 6px !important;
+        border-radius: 16px !important;
+    }
+    .MuiAppBar-root .MuiToolbar-root:first-of-type .MuiButton-root,
+    .skinHeader .headerTabs .emby-tab-button {
+        font-size: 13px !important;
+        padding-inline: 6px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .MuiAppBar-root .MuiToolbar-root:first-of-type .MuiButton-root,
+    .skinHeader .headerTabs .emby-tab-button {
+        transition: none;
+    }
+}
