@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.0
+- Fade slide artwork and trailers to midnight before the first homepage row. Preserve controls and section order.
+
 ## 0.4.0
 - Hide top-bar Playlists and Requests shortcuts and center the remaining desktop links.
 - Remove shaded row panels. Update spacing, headings, artwork, captions, progress bars and reduced-motion-aware hover effects.

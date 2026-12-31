@@ -1,0 +1,30 @@
+/* Midnight 0.5 — fade the Media Bar artwork into the home rows. */
+:root {
+    --mid-home-bg: #08090d;
+    --mid-fade-depth: clamp(160px, 33vh, 460px);
+}
+
+/* Within each slide, the artwork and trailers sit below layer 4.
+   Text and actions use layer 5. Follow the slide during transitions. */
+#slides-container .slide::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    --mid-fade-end: calc(var(--slideshow-rows-top, var(--slideshow-content-top, 65vh)) - 8px);
+    background: linear-gradient(to bottom,
+        transparent calc(var(--mid-fade-end) - var(--mid-fade-depth)),
+        rgba(8, 9, 13, .12) calc(var(--mid-fade-end) - var(--mid-fade-depth) * .74),
+        rgba(8, 9, 13, .50) calc(var(--mid-fade-end) - var(--mid-fade-depth) * .44),
+        rgba(8, 9, 13, .88) calc(var(--mid-fade-end) - var(--mid-fade-depth) * .17),
+        var(--mid-home-bg) var(--mid-fade-end));
+}
+
+/* Cover the synced page backdrop underneath the rows. Leave the hero's
+   top margin transparent and avoid painting over an embedded slideshow. */
+#homeTab .homeSectionsContainer:not(:has(#slides-container)),
+#homeTab .sections:not(:has(#slides-container, .homeSectionsContainer)),
+#homeTab .sections:has(#slides-container) .verticalSection:not(:has(#slides-container)):has(.itemsContainer .card) {
+    background-color: var(--mid-home-bg) !important;
+}
