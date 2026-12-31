@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.2
+- Center media item menus within the viewport and let the complete list scroll, including Cancel. Respect safe areas on mobile.
+
+
 ## 0.10.1
 - Style the media item More menu with glass, rounded rows and keyboard focus.
 - Hide Favorites navigation while keeping per-item controls.

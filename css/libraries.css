@@ -124,3 +124,54 @@
         backdrop-filter: var(--mid-glass-filter);
     }
 }
+
+/* Maintain a single scroll surface for title, commands and Cancel. */
+:is(.layout-desktop, .layout-mobile) .actionSheet:has(.actionSheetMenuItem:is([data-id="addtoplaylist"], [data-id="addtocollection"], [data-id="moremediainfo"], [data-id="editimages"], [data-id="queue"], [data-id="copy-stream"], [data-id="playallfromhere"], [data-id="removefromplaylist"])) {
+    --mid-x: max(12px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+    --mid-y: max(12px, env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px));
+    position: fixed !important;
+    inset: 0 !important;
+    margin: auto !important;
+    box-sizing: border-box;
+    width: max-content !important;
+    min-width: 0 !important;
+    max-width: calc(100vw - 2 * var(--mid-x)) !important;
+    height: fit-content !important;
+    min-height: 0 !important;
+    max-height: calc(100vh - 2 * var(--mid-y)) !important;
+    max-height: calc(100dvh - 2 * var(--mid-y)) !important;
+    overflow: hidden !important;
+    border-radius: 21px !important;
+}
+:is(.layout-desktop, .layout-mobile) .actionSheet:has(.actionSheetMenuItem:is([data-id="addtoplaylist"], [data-id="addtocollection"], [data-id="moremediainfo"], [data-id="editimages"], [data-id="queue"], [data-id="copy-stream"], [data-id="playallfromhere"], [data-id="removefromplaylist"])) .actionSheetContent {
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 0;
+    max-height: inherit;
+    justify-content: flex-start !important;
+    overflow: auto !important;
+    overscroll-behavior: contain;
+    scroll-padding-block: .6rem;
+    scrollbar-color: var(--mid-dim) transparent;
+    padding-block: .5rem !important;
+}
+:is(.layout-desktop, .layout-mobile) .actionSheet:has(.actionSheetMenuItem:is([data-id="addtoplaylist"], [data-id="addtocollection"], [data-id="moremediainfo"], [data-id="editimages"], [data-id="queue"], [data-id="copy-stream"], [data-id="playallfromhere"], [data-id="removefromplaylist"])) .actionSheetScroller {
+    flex: none !important;
+    min-width: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding-block-end: .3rem;
+}
+:is(.layout-desktop, .layout-mobile) .actionSheet:has(.actionSheetMenuItem:is([data-id="addtoplaylist"], [data-id="addtocollection"], [data-id="moremediainfo"], [data-id="editimages"], [data-id="queue"], [data-id="copy-stream"], [data-id="playallfromhere"], [data-id="removefromplaylist"])) .actionSheetMenuItem {
+    box-sizing: border-box;
+    flex: none;
+    scroll-margin-block: .4rem;
+}
+:is(.layout-desktop, .layout-mobile) .actionSheet:has(.actionSheetMenuItem:is([data-id="addtoplaylist"], [data-id="addtocollection"], [data-id="moremediainfo"], [data-id="editimages"], [data-id="queue"], [data-id="copy-stream"], [data-id="playallfromhere"], [data-id="removefromplaylist"])) .actionSheetItemAsideText {
+    margin-inline: .8em .35em !important;
+}
+:is(.layout-desktop, .layout-mobile) .actionSheet:has(.actionSheetMenuItem:is([data-id="addtoplaylist"], [data-id="addtocollection"], [data-id="moremediainfo"], [data-id="editimages"], [data-id="queue"], [data-id="copy-stream"], [data-id="playallfromhere"], [data-id="removefromplaylist"])) .actionSheetTitle {
+    flex-shrink: 0;
+    overflow-wrap: anywhere;
+}
