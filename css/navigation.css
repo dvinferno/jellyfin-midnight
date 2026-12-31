@@ -166,3 +166,72 @@ a.MuiButton-root:first-child:is([href="#/"], [href="#/home"], :has(.MuiButton-st
         min-width: 0;
     }
 }
+
+/* Modern swipe drawer and Legacy mobile menu only. Preserve swipe transforms,
+   Jellyfin's scroll container and room for the now-playing bar. */
+:is(.MuiDrawer-modal .MuiDrawer-paper:has(#libraries-subheader, a[href="#/home?tab=1"]), .layout-mobile .mainDrawer) {
+    box-sizing: border-box;
+    max-width: 92vw;
+    color: var(--mid-fg) !important;
+    background: radial-gradient(ellipse at 0 0, hsl(225 48% 24% / .58), transparent 55%),
+        hsl(225 40% 7% / .96) !important;
+    border-start-end-radius: 24px;
+    border-end-end-radius: 24px;
+    border-inline-end: 1px solid var(--syn-nav-border);
+    box-shadow: 8px 0 36px var(--mid-tint);
+    padding-top: max(8px, env(safe-area-inset-top, 0px));
+    padding-bottom: calc(4.2rem + env(safe-area-inset-bottom, 0px)) !important;
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+}
+:is(.MuiDrawer-modal .MuiDrawer-paper:has(#libraries-subheader, a[href="#/home?tab=1"]), .layout-mobile .mainDrawer)
+:is(.MuiListItemButton-root, .navMenuOption) {
+    box-sizing: border-box;
+    margin: 3px 10px !important;
+    width: calc(100% - 20px);
+    min-height: 48px;
+    padding-inline: 14px !important;
+    border-radius: 16px !important;
+    color: var(--mid-fg);
+}
+:is(.MuiDrawer-modal .MuiDrawer-paper:has(#libraries-subheader, a[href="#/home?tab=1"]), .layout-mobile .mainDrawer)
+:is(.MuiListItemText-primary, .navMenuOptionText) {
+    font: 550 .98rem/1.35 var(--syn-nav-font) !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+}
+:is(.MuiDrawer-modal .MuiDrawer-paper:has(#libraries-subheader, a[href="#/home?tab=1"]), .layout-mobile .mainDrawer)
+:is(.MuiListItemIcon-root, .navMenuOptionIcon) {
+    min-width: 2.5rem;
+    color: var(--mid-dim);
+}
+:is(.MuiDrawer-modal .MuiDrawer-paper:has(#libraries-subheader, a[href="#/home?tab=1"]), .layout-mobile .mainDrawer)
+:is(.Mui-selected, .navMenuOption-selected, [aria-current="page"]) {
+    background: var(--mid-glass-sheen), var(--syn-nav-active) !important;
+    box-shadow: var(--mid-glass-shadow);
+}
+:is(.MuiDrawer-modal .MuiDrawer-paper:has(#libraries-subheader, a[href="#/home?tab=1"]), .layout-mobile .mainDrawer)
+:is(.Mui-selected, .navMenuOption-selected, [aria-current="page"]) :is(.MuiListItemIcon-root, .navMenuOptionIcon) {
+    color: var(--syn-nav-focus);
+}
+:is(.MuiDrawer-modal .MuiDrawer-paper:has(#libraries-subheader, a[href="#/home?tab=1"]), .layout-mobile .mainDrawer) :focus-visible {
+    outline: 3px solid var(--syn-nav-focus) !important;
+    outline-offset: -3px;
+}
+.MuiDrawer-modal .MuiDrawer-paper #libraries-subheader {
+    background: hsl(225 40% 9%);
+    color: var(--mid-dim);
+    font: 650 .85rem/2.75rem var(--syn-nav-font);
+    padding-inline: 24px;
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    @media (prefers-reduced-transparency: no-preference) {
+        :is(.MuiDrawer-modal .MuiDrawer-paper:has(#libraries-subheader, a[href="#/home?tab=1"]), .layout-mobile .mainDrawer) {
+            background-color: hsl(225 40% 7% / .81) !important;
+            -webkit-backdrop-filter: var(--mid-glass-filter);
+            backdrop-filter: var(--mid-glass-filter);
+        }
+    }
+}

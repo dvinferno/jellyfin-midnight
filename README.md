@@ -55,3 +55,9 @@ Login → player → mobile refinements.
 ## Responsive checks
 
 The two-column detail view applies to desktop layout from 64rem. Phones retain Jellyfin's own mobile poster. Test Jellyfin Web at 320px, 390px, tablet widths and landscape. Check a long title, all playback actions, subtitle selection, Media Bar, the navigation overflow menu and horizontal home rows. Check keyboard focus after rotating. Actual frame rate depends on the device and enabled plugins.
+
+## Detail artwork and mobile menu
+
+Enable **Details Banner** in Jellyfin Web display settings. The title needs available backdrop artwork. The shared desktop background and inline mobile banner fade to the same color as the home rows. This CSS cannot supply missing images.
+
+The mobile menu retains native links, scrolling and swipe behavior. Original Play, Trailer and More glyphs live in `css/icons.css`. Omit that import to use the stock icons. Toggle icons stay native. Test on both a movie and a series, including missing art, long titles and the mobile drawer in landscape.

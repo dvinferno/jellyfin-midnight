@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.0
+- Fade desktop and mobile detail banners into the home background.
+- Reset the desktop poster card offsets and let the title row grow with its actions.
+- Style mobile navigation and add rounded Play, Trailer and More glyphs.
+
+
 ## 0.8.0
 - Compact the desktop artwork area and align actions and synopsis with the title.
 - Keep native mobile poster placement and wrap controls as whole buttons.

@@ -113,14 +113,14 @@
         --mid-edge: 3vw;
         --mid-poster: clamp(14rem, 18vw, 21rem);
         --mid-gap: clamp(2rem, 3vw, 4rem);
-        --mid-stage: clamp(14rem, 28vh, 21rem);
+        --mid-stage: clamp(16rem, 39vh, 32rem);
     }
     .layout-desktop #itemDetailPage > .itemBackdrop {
         box-sizing: border-box;
         height: var(--mid-stage) !important;
         min-height: 0 !important;
         padding-block: 0 !important;
-        background-color: hsl(225 32% 10% / .45);
+        background-color: transparent;
     }
     .layout-desktop #itemDetailPage > .detailLogo {
         position: absolute !important;
@@ -154,6 +154,17 @@
         margin: 0 !important;
         padding: 0 !important;
     }
+    /* Jellyfin offsets the card itself independently of its parent. */
+    .layout-desktop #itemDetailPage .detailImageContainer.hide-mobile .card {
+        float: none !important;
+        position: relative !important;
+        inset: auto !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        margin: 0 !important;
+        box-sizing: border-box;
+    }
     .layout-desktop #itemDetailPage .detailRibbon,
     .layout-desktop #itemDetailPage .detailPagePrimaryContent {
         grid-column: 2;
@@ -164,6 +175,7 @@
     }
     .layout-desktop #itemDetailPage .detailRibbon {
         grid-row: 1;
+        height: auto !important;
         flex-direction: column !important;
         align-items: flex-start !important;
         justify-content: flex-start !important;
@@ -234,4 +246,55 @@
         flex-basis: 100%;
     }
     #itemDetailPage .detailTrackSelect { width: 100% !important; }
+}
+
+/* The shared desktop backdrop is behind this transparent header.
+   Mobile paints its own background-image on #itemBackdrop. */
+:is(.layout-desktop, .layout-mobile) #itemDetailPage > #itemBackdrop {
+    position: relative;
+    animation: none !important;
+}
+:is(.layout-desktop, .layout-mobile) #itemDetailPage > #itemBackdrop::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 -1px;
+    pointer-events: none;
+    background: linear-gradient(to bottom,
+        rgb(8 9 13 / .33), rgb(8 9 13 / .13) 14%,
+        rgb(8 9 13 / .04) 29%, rgb(8 9 13 / .06) 40%,
+        rgb(8 9 13 / .12) 51%, rgb(8 9 13 / .29) 61%,
+        rgb(8 9 13 / .50) 70%, rgb(8 9 13 / .74) 79%,
+        rgb(8 9 13 / .88) 87%, rgb(8 9 13 / .98) 95%,
+        var(--mid-home-bg) 100%);
+}
+:is(.layout-desktop, .layout-mobile) #itemDetailPage > .detailPageWrapperContainer {
+    background: var(--mid-home-bg) !important;
+    margin-top: 0 !important;
+}
+.layout-mobile #itemDetailPage > #itemBackdrop {
+    height: clamp(12rem, 35vh, 26rem);
+    height: clamp(12rem, 35svh, 26rem);
+    background-position: center 35%;
+    background-size: cover;
+    background-attachment: scroll;
+}
+.layout-mobile #itemDetailPage .detailRibbon {
+    background: transparent !important;
+}
+.layout-mobile #itemDetailPage .mainDetailButtons {
+    margin-block-start: .875rem;
+}
+@media (orientation: landscape) and (max-height: 30rem) {
+    .layout-mobile #itemDetailPage > #itemBackdrop { height: 42vh; }
+}
+
+@media (max-width: 43.74em) {
+    .layout-mobile #itemDetailPage .detailRibbon .infoWrapper {
+        position: relative;
+        box-sizing: border-box;
+    }
+    .layout-mobile #itemDetailPage .infoWrapper .detailImageContainer .card {
+        inset-inline-start: 0 !important;
+        bottom: 0;
+    }
 }
