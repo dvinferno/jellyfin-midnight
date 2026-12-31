@@ -298,3 +298,9 @@
         bottom: 0;
     }
 }
+
+/* Match movie and series artwork without clipping focus rings or role labels. */
+#itemDetailPage :is(#castContent, #guestCastContent) .personCard
+:is(.cardScalable, .cardPadder, .cardContent, .cardImageContainer, .cardOverlayContainer, .cardImage, .cardImageContainer img) {
+    border-radius: var(--mid-radius) !important;
+}

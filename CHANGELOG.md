@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.3
+- Match Cast & Crew and Guest Cast portraits and overlays to movie and TV card corners.
+
+
 ## 0.10.2
 - Center media item menus within the viewport and let the complete list scroll, including Cancel. Respect safe areas on mobile.
 
