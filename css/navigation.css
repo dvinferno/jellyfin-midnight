@@ -1,11 +1,13 @@
-/* Midnight Navigation v0.2.0 — Jellyfin 12 Modern layout.
+/* Midnight Navigation v0.2.1 — Jellyfin 12 Modern layout.
  * Retains native links, icons and built-in responsive overflow.
  * The Legacy layout gets a light styling fallback.
  */
 
 /* Keep the empty player app bar untouched. */
-.MuiAppBar-root:has(> .MuiToolbar-root:first-of-type:not(:empty)) {
+.MuiAppBar-root:has(.MuiToolbar-root:first-of-type:not(:empty)),
+.skinHeader:not(.osdHeader):has(.headerTop) {
     background: transparent !important;
+    background-image: none !important;
     box-shadow: none !important;
 }
 
@@ -18,12 +20,19 @@
     min-height: 48px !important;
     margin: 8px clamp(8px, 1.5vw, 24px) 4px !important;
     padding: 6px 12px !important;
-    background: var(--syn-nav-bg) !important;
+    /* A very light tint and a soft specular highlight let the artwork show through. */
+    background: linear-gradient(160deg,
+        rgba(255,255,255,.13) 0%,
+        rgba(255,255,255,.035) 45%,
+        rgba(11,16,32,.08) 100%),
+        var(--syn-nav-bg) !important;
     border: 1px solid var(--syn-nav-border) !important;
     border-radius: var(--syn-nav-radius) !important;
-    -webkit-backdrop-filter: blur(16px) saturate(125%);
-    backdrop-filter: blur(16px) saturate(125%);
-    box-shadow: 0 5px 20px rgba(0, 0, 0, .18) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(155%) !important;
+    backdrop-filter: blur(12px) saturate(155%) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.23),
+        inset 0 -1px 0 rgba(255,255,255,.06),
+        0 5px 20px rgba(0,0,0,.14) !important;
 }
 
 /* Nav pills, retaining all existing icons and links. */
@@ -39,7 +48,8 @@
     border-radius: var(--syn-tab-radius) !important;
     padding: 6px 9px !important;
     min-height: 34px;
-    background-color: rgba(255, 255, 255, .045) !important;
+    background-color: transparent !important;
+    text-shadow: 0 1px 3px rgba(0,0,0,.72);
     transition: background-color 160ms ease, color 160ms ease;
 }
 
@@ -90,5 +100,15 @@
     .MuiAppBar-root .MuiToolbar-root:first-of-type .MuiButton-root,
     .skinHeader .headerTabs .emby-tab-button {
         transition: none;
+    }
+}
+
+/* Respect reduced-transparency accessibility preferences where supported. */
+@media (prefers-reduced-transparency: reduce) {
+    .MuiAppBar-root .MuiToolbar-root:first-of-type:not(:empty),
+    .skinHeader:not(.osdHeader) .headerTop {
+        background: rgba(11,16,32,.96) !important;
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
     }
 }

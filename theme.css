@@ -1,8 +1,8 @@
-/* Syntropy Midnight — v0.2.0
+/* Syntropy Midnight — v0.2.1
  * Entry point. Import this file into Jellyfin Branding > Custom CSS.
  * Only the navigation module is active for now.
  */
 @import url("./css/variables.css");
 @import url("./css/navigation.css");
 
-:root { --syn-theme-version: 0.2.0; }
+:root { --syn-theme-version: 0.2.1; }
