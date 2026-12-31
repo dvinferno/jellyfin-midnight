@@ -1,0 +1,222 @@
+/* Midnight Eclipse • shared static art. No media library access before login. */
+#loginPage, .dashboardDocument .mainAnimatedPage.type-interior {
+    --mid-scene: url("../assets/eclipse.webp");
+    --mid-pane: hsl(225 43% 9% / .72);
+    --mid-edge-light: 1px solid hsl(225 60% 92% / .21);
+    color: var(--mid-fg);
+    font-family: var(--syn-nav-font);
+}
+#loginPage {
+    background: linear-gradient(90deg, rgb(6 9 21 / .08), rgb(6 9 21 / .12) 38%,
+        rgb(6 9 21 / .38) 72%, rgb(6 9 21 / .55)), var(--mid-scene) 28% center / cover no-repeat,
+        var(--mid-home-bg) !important;
+    overflow-y: auto !important;
+    box-sizing: border-box;
+    padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+    padding-bottom: max(1.5rem, env(safe-area-inset-bottom, 0px));
+}
+#loginPage > .margin-auto-y {
+    width: min(100%, 26rem);
+    box-sizing: border-box;
+    margin-inline: auto clamp(1rem, 9vw, 12rem);
+    padding: clamp(1.1rem, 2.5vw, 2.1rem) !important;
+    border: var(--mid-edge-light);
+    border-radius: 28px;
+    background: var(--mid-glass-sheen), var(--mid-pane);
+    box-shadow: var(--mid-glass-shadow), 0 20px 60px var(--mid-tint);
+    -webkit-backdrop-filter: var(--mid-glass-filter);
+    backdrop-filter: var(--mid-glass-filter);
+}
+#loginPage > .margin-auto-y:has(.visualLoginForm:not(.hide)) {
+    width: min(100%, 38rem);
+}
+#loginPage :is(.manualLoginForm, .visualLoginForm, .readOnlyContent) {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+#loginPage .readOnlyContent { margin-bottom: 0 !important; }
+#loginPage h1 {
+    font: 700 clamp(1.55rem, 2.4vw, 2.1rem)/1.15 var(--syn-nav-font);
+    letter-spacing: -.035em;
+    margin: .3rem 0 1.35rem !important;
+    text-align: center;
+}
+#loginPage :is(.inputLabel, .checkboxContainer, .cardText) {
+    font: 550 .96rem/1.4 var(--syn-nav-font);
+    color: var(--mid-fg);
+}
+#loginPage .manualLoginForm .inputContainer { margin-bottom: 1rem; }
+#loginPage :is(#txtManualName,#txtManualPassword) {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 48px;
+    font: 500 max(16px, 1rem)/1.35 var(--syn-nav-font);
+    color: var(--mid-fg);
+    caret-color: var(--syn-nav-focus);
+    background-color: hsl(225 55% 6% / .54);
+    border: var(--mid-edge-light);
+    border-radius: 14px;
+    padding: .75rem 1rem;
+}
+#loginPage .checkboxContainer { min-height: 44px; }
+#loginPage button.raised {
+    min-height: 46px;
+    white-space: nowrap;
+    border-radius: 999px !important;
+    background: hsl(225 50% 95% / .08) !important;
+    border: var(--mid-edge-light);
+    color: var(--mid-fg);
+    text-transform: none;
+    font: 600 .96rem/1.3 var(--syn-nav-font);
+    margin: .5rem 0 0;
+}
+#loginPage .manualLoginForm .button-submit {
+    background: var(--mid-accent) !important;
+    color: white;
+    text-shadow: 0 1px 4px var(--mid-tint);
+    box-shadow: inset 0 0 0 30px hsl(225 60% 10% / .32), var(--mid-glass-shadow);
+}
+#loginPage button.raised:enabled:hover { border-color: var(--syn-nav-focus); }
+#loginPage #divUsers .card { width: clamp(6rem, 28%, 9rem); max-width: 50%; }
+#loginPage #divUsers :is(.cardScalable,.cardImage,.cardImageContainer,.cardContent,.cardPadder) {
+    border-radius: var(--mid-radius) !important;
+}
+#loginPage .loginDisclaimerContainer { margin-top: .8rem; overflow-wrap: anywhere; }
+#loginPage .loginDisclaimerContainer:has(.loginDisclaimer:empty) { margin: 0; }
+@media (max-width: 52rem) {
+    #loginPage > .margin-auto-y { margin-inline: auto; }
+}
+@media (max-width: 52rem) and (orientation: portrait) {
+    #loginPage {
+        background: linear-gradient(180deg, transparent, transparent 32%, rgb(8 9 13 / .22) 58%,
+            rgb(8 9 13 / .78) 84%, var(--mid-home-bg)) center top / 100% 71vw no-repeat,
+            var(--mid-scene) left top / auto 71vw no-repeat, var(--mid-home-bg) !important;
+    }
+    #loginPage > .margin-auto-y {
+        margin-top: clamp(4rem, 33vw, 15rem) !important;
+        margin-bottom: 1rem !important;
+        border-radius: 22px;
+    }
+}
+@media (max-height: 32rem) {
+    #loginPage > .margin-auto-y { margin-block: 1rem !important; }
+}
+
+/* Keep the admin grid, navigation offsets, dialogs and status colors native. */
+.dashboardDocument .mainAnimatedPage.type-interior {
+    background: linear-gradient(180deg, rgb(8 9 19 / .54), rgb(8 9 19 / .6) 22%,
+        rgb(8 9 19 / .78) 57%, rgb(8 9 19 / .95) 89%, var(--mid-home-bg)),
+        var(--mid-scene) 30% center / cover no-repeat, var(--mid-home-bg) !important;
+}
+.dashboardDocument .dashboard-appBar {
+    background: var(--mid-glass-sheen), hsl(225 40% 9% / .83) !important;
+    color: var(--mid-fg);
+}
+.dashboardDocument .MuiDrawer-paper {
+    background: var(--mid-glass-sheen), hsl(225 42% 7% / .96) !important;
+    color: var(--mid-fg);
+    border-inline-end: 1px solid var(--syn-nav-border);
+    box-sizing: border-box;
+    overscroll-behavior: contain;
+    scrollbar-color: var(--mid-dim) transparent;
+}
+.dashboardDocument .MuiDrawer-paper .MuiListSubheader-root {
+    background: hsl(225 42% 9%);
+    color: var(--mid-dim);
+    font-weight: 650;
+}
+.dashboardDocument .MuiDrawer-paper .MuiListItemButton-root {
+    margin: 2px 8px;
+    min-height: 44px;
+    border-radius: 14px;
+}
+.dashboardDocument .MuiDrawer-paper .MuiListItemIcon-root { color: var(--mid-dim); min-width: 2.35rem; }
+.dashboardDocument .MuiDrawer-paper .Mui-selected {
+    background: var(--mid-glass-sheen), var(--syn-nav-active) !important;
+}
+.dashboardDocument .MuiDrawer-paper .Mui-selected .MuiListItemIcon-root { color: var(--syn-nav-focus); }
+.dashboardDocument .MuiDrawer-paper .MuiListItemText-primary {
+    font: 550 .95rem/1.35 var(--syn-nav-font);
+    overflow-wrap: anywhere;
+}
+.dashboardDocument #dashboardPage :is(.MuiGrid-item,.MuiStack-root,.MuiBox-root) { min-width: 0; }
+.dashboardDocument #dashboardPage .MuiBox-root:has(> .MuiButton-root .MuiTypography-h3) {
+    box-sizing: border-box;
+    padding: clamp(.85rem, 1.3vw, 1.45rem);
+    border: var(--mid-edge-light);
+    background: var(--mid-glass-sheen), var(--mid-pane);
+    box-shadow: var(--mid-glass-shadow);
+    border-radius: 22px;
+}
+.dashboardDocument #dashboardPage .MuiTypography-h3 {
+    font: 650 clamp(1.15rem, 1.4vw, 1.55rem)/1.25 var(--syn-nav-font);
+    text-transform: none;
+    letter-spacing: -.025em;
+    color: var(--mid-fg);
+}
+.dashboardDocument #dashboardPage .MuiPaper-root:not(.MuiAlert-root) {
+    color: var(--mid-fg);
+    background-color: hsl(225 33% 14% / .86);
+    background-image: none;
+    border-radius: 15px;
+    border: var(--mid-edge-light);
+    box-shadow: none;
+}
+.dashboardDocument #dashboardPage .MuiTypography-root { overflow-wrap: anywhere; }
+.dashboardDocument #dashboardPage .MuiButton-root {
+    border-radius: 99px;
+    min-height: 44px;
+    text-transform: none;
+    font-family: var(--syn-nav-font);
+    font-weight: 600;
+    white-space: nowrap;
+}
+.dashboardDocument #dashboardPage .MuiStack-root:has(> button.MuiButton-root) {
+    flex-wrap: wrap;
+    row-gap: .5rem;
+}
+.dashboardDocument #dashboardPage .MuiLinearProgress-root { border-radius: 999px; }
+.dashboardDocument #dashboardPage .MuiLinearProgress-colorPrimary .MuiLinearProgress-bar { background: var(--mid-accent); }
+:is(#loginPage, .dashboardDocument) :focus-visible {
+    outline: 3px solid var(--syn-nav-focus) !important;
+    outline-offset: 2px;
+}
+@media (min-width: 900px) {
+    .dashboardDocument #dashboardPage .MuiBox-root:has(> .MuiButton-root .MuiTypography-h3) {
+        -webkit-backdrop-filter: blur(10px) saturate(130%);
+        backdrop-filter: blur(10px) saturate(130%);
+    }
+}
+@media (max-width: 899px) {
+    .dashboardDocument #dashboardPage .content-primary {
+        padding-inline: max(12px, env(safe-area-inset-left, 0px)) max(12px, env(safe-area-inset-right, 0px));
+        padding-bottom: max(2rem, env(safe-area-inset-bottom, 0px));
+    }
+    .dashboardDocument .MuiDrawer-modal .MuiDrawer-paper {
+        max-width: 92vw;
+        padding-top: max(6px, env(safe-area-inset-top, 0px));
+        border-start-end-radius: 22px;
+        border-end-end-radius: 22px;
+    }
+    .dashboardDocument .MuiDrawer-paper .MuiListItemButton-root { min-height: 48px; }
+    .dashboardDocument #dashboardPage .MuiTableContainer-root { overflow-x: auto; }
+}
+@media (max-width: 599px) {
+    .dashboardDocument #dashboardPage .MuiStack-root:has(> button.MuiButton-root) > button.MuiButton-root {
+        width: 100%;
+        margin-inline: 0;
+    }
+}
+@media (prefers-reduced-transparency: reduce) {
+    #loginPage > .margin-auto-y,
+    .dashboardDocument .dashboard-appBar,
+    .dashboardDocument #dashboardPage .MuiBox-root:has(> .MuiButton-root .MuiTypography-h3) {
+        background: hsl(225 40% 9%) !important;
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+    }
+}
+@media (forced-colors: active) {
+    :is(#loginPage, .dashboardDocument) :focus-visible { outline-color: Highlight !important; }
+}

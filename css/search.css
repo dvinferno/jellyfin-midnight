@@ -136,3 +136,6 @@
 @media (forced-colors: active) {
     #searchPage .searchFieldsInner:focus-within { outline-color: Highlight; }
 }
+
+/* Also cover clients that still have the previous Injector script. */
+#searchPage .mid-resume { display: none !important; }

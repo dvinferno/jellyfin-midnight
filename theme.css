@@ -1,4 +1,4 @@
-/* Syntropy Midnight — v0.13.0
+/* Syntropy Midnight — v0.14.0
  * Entry point. Import this file into Jellyfin Branding > Custom CSS.
  * Navigation, Media Bar, library pages, playback, Search and icons.
  */
@@ -14,5 +14,6 @@
 @import url("./css/glyphs.css");
 @import url("./css/continue.css");
 @import url("./css/account.css");
+@import url("./css/portal.css");
 
-:root { --syn-theme-version: 0.13.0; }
+:root { --syn-theme-version: 0.14.0; }

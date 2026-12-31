@@ -1,4 +1,4 @@
-/* Midnight 0.13 | Replace the previous JavaScript Injector entry.
+/* Midnight 0.14 | Replace the previous JavaScript Injector entry.
    No external dependencies. Menu positioning works without Enhanced. */
 (() => {
     'use strict';
@@ -47,9 +47,7 @@
     let host, owner, client, rail, ticket = 0, timer;
     const visible = el => !!el?.getClientRects().length && !el.closest('.hide,[aria-hidden="true"]');
     function destination() {
-        const search = document.querySelector('#searchPage:not(.hide) .searchSuggestions');
-        if (visible(search) && !document.getElementById('searchTextInput')?.value.trim()
-            && !search.closest('.je-search-seerr')) return search;
+        if (!/^#?\/?(?:home)?(?:\?|$)/i.test(location.hash)) return null;
         const home = document.querySelector('#homeTab .sections');
         if (!visible(home)) return null;
         for (const section of home.querySelectorAll('.verticalSection')) {
@@ -124,11 +122,8 @@
             for (const item of result.Items) if (item.Id) list.append(card(item, api));
             if (!list.childElementCount) return;
             row.append(heading, list);
-            if (target.matches('.searchSuggestions')) target.after(row);
-            else {
-                const first = target.querySelector(':scope > .verticalSection:not(:has(#slides-container))');
-                target.insertBefore(row, first);
-            }
+            const first = target.querySelector(':scope > .verticalSection:not(:has(#slides-container))');
+            target.insertBefore(row, first);
             rail = row;
         })().catch(() => console.warn('Midnight could not load Continue Watching.'));
     }
@@ -143,15 +138,12 @@
         rail = null;
         queueResume();
     });
-    document.addEventListener('input', event => {
-        if (event.target.id === 'searchTextInput') syncResume();
-    }, true);
     document.addEventListener('viewshow', queueResume);
     window.addEventListener('pageshow', queueResume);
     const watch = new MutationObserver(records => {
-        if (records.some(r => r.target.closest?.('#homeTab, #searchPage') ||
-            [...r.addedNodes].some(n => n.nodeType === 1 && (n.matches('#homeTab,#searchPage') ||
-                n.querySelector('#homeTab,#searchPage'))))) queueResume();
+        if (records.some(r => r.target.closest?.('#homeTab') ||
+            [...r.addedNodes].some(n => n.nodeType === 1 && (n.matches('#homeTab') ||
+                n.querySelector('#homeTab'))))) queueResume();
     });
     watch.observe(document.documentElement, { childList: true, subtree: true });
     queueResume();

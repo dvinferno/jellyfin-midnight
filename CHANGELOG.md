@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.14.0
+- Restrict Continue Watching to Home and hide stale rows on Search.
+- Add an original eclipse landscape, responsive glass login panel and dashboard styling.
+
+
 ## 0.13.0
 - Align Search text, selection and keyboard focus with Seerr.
 - Increase playback progress contrast and add percentage badges to in-progress cards.

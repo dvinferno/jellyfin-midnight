@@ -78,10 +78,16 @@ On a phone and desktop, test the Search shortcut, the first and last media menus
 
 ## Continue Watching and player menus
 
-Replace the existing Midnight JavaScript Injector entry with the complete current [script](js/enhanced-button.js) and reload. It requests up to twelve resumable videos through the current signed-in Jellyfin client. No credentials or history are stored by the script. The row links to item details and shows saved progress. It appears below Suggestions on empty Search and on Home when a visible native Continue Watching row is absent. The fallback applies even if a user omitted that Home section. No row appears when Jellyfin returns no videos. The script uses English labels.
+Replace the existing Midnight JavaScript Injector entry with the complete current [script](js/enhanced-button.js) and reload. It requests up to twelve resumable videos through the current signed-in Jellyfin client. No credentials or history are stored by the script. The row links to item details and shows saved progress. It appears only on Home when a visible native Continue Watching row is absent. The fallback applies even if a user omitted that Home section. No row appears when Jellyfin returns no videos. The script uses English labels.
 
 The stylesheet alone styles player menus and aligns Seerr. Verify a long subtitle list, audio selection, playback speed, a partially watched episode, and switching accounts on both desktop and mobile.
 
 ## Account controls and progress
 
 The account module styles the avatar menu and personal preferences. Midnight hides the Favorite and Enhanced Bookmark actions only in the video transport controls. It keeps existing saved items. The CSS enlarges progress bars. Replace the existing Midnight JavaScript Injector entry with the current script to show percentage badges. The badges use native progress widths or the existing Continue Watching response. They require no additional requests.
+
+## Login and dashboard
+
+The login panel and administrative dashboard share the original static [Eclipse artwork](assets/eclipse.webp). No library art or sign-in data is used to render it. The dashboard keeps Jellyfin's native responsive grid and drawer. On mobile the dashboard uses translucent panels without per-widget blur.
+
+After updating the CSS, replace the existing Injector script to limit resume requests to Home. Search hides stale Midnight rows even if an older script is loaded. To test the login screen without ending an active admin session, open Jellyfin in a private browser window.
