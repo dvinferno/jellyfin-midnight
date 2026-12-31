@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.1
+- Style the media item More menu with glass, rounded rows and keyboard focus.
+- Hide Favorites navigation while keeping per-item controls.
+- Extend the glass menus, headings, rounded artwork and progress styling to library tabs.
+
+
 ## 0.10.0
 - Match library and toolbar glyphs across the Modern header and mobile drawer, with Legacy icon fallbacks.
 - Add an optional JavaScript Injector shortcut to Jellyfin Enhanced beside Search.

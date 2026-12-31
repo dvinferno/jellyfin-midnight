@@ -265,3 +265,13 @@ a.MuiButton-root:first-child:is([href="#/"], [href="#/home"], :has(.MuiButton-st
         padding-inline: 6px !important;
     }
 }
+
+/* Hide only Favorites navigation. Keep saved media, detail hearts and filters. */
+.MuiAppBar-root .MuiToolbar-root:first-of-type a[href="#/home?tab=1"],
+.MuiDrawer-paper li:has(> a[href="#/home?tab=1"]),
+.MuiDrawer-paper a[href="#/home?tab=1"],
+#user-view-overflow-menu a[href="#/home?tab=1"],
+.mainDrawer .navMenuOption:is([href="#/home?tab=1"], [href="#/favorites"]),
+.skinHeader .headerTabs .emby-tab-button:has(.material-icons.favorite) {
+    display: none !important;
+}

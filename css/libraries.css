@@ -1,0 +1,126 @@
+/* Library views. Leave Jellyfin's grid sizing, virtualization and guide timeline intact. */
+:is(#moviesPage, #tvshowsPage, #musicPage, #boxsetsPage, #liveTvPage,
+    #liveTvSuggestedPage, #moviesRecommendedPage, #tvRecommendedPage, #musicRecommendedPage) {
+    --mid-library-title: clamp(1.16rem, 1.5vw, 1.7rem);
+    background-color: var(--mid-home-bg);
+    color: var(--mid-fg);
+}
+.libraryPage.withTabs:not(#indexPage) .sectionTitle {
+    font-family: var(--syn-nav-font);
+    font-size: var(--mid-library-title, 1.25rem);
+    font-weight: 650;
+    letter-spacing: -.025em;
+    color: var(--mid-fg);
+}
+.libraryPage.withTabs:not(#indexPage) .itemsContainer .card:not(.personCard, [data-type="Person"], .squareCard:has(.cardImageContainer-round))
+:is(.cardScalable, .cardPadder, .cardImageContainer, .cardOverlayContainer) {
+    border-radius: var(--mid-radius) !important;
+}
+.libraryPage.withTabs:not(#indexPage) .cardText {
+    font-family: var(--syn-nav-font);
+    font-weight: 550;
+    color: var(--mid-fg);
+}
+.libraryPage.withTabs:not(#indexPage) .cardText-secondary {
+    font-weight: 500;
+    color: var(--mid-dim);
+    font-size: max(.85rem, .88em);
+}
+.libraryPage.withTabs:not(#indexPage) .itemProgressBarForeground {
+    background: var(--mid-accent) !important;
+}
+.MuiToolbar-root:has([aria-controls="library-view-menu"]) {
+    color: var(--mid-fg);
+    row-gap: .4rem;
+    padding-block: .32rem;
+}
+.MuiToolbar-root:has([aria-controls="library-view-menu"]) :is(.MuiButton-root, .MuiIconButton-root),
+.skinHeader .headerTabs .emby-tab-button {
+    border-radius: var(--syn-tab-radius) !important;
+    font-family: var(--syn-nav-font);
+    font-weight: 600;
+    white-space: nowrap;
+    text-transform: none;
+}
+.MuiToolbar-root [aria-controls="library-view-menu"],
+.skinHeader .headerTabs .emby-tab-button-active {
+    background: var(--mid-glass-sheen), var(--mid-panel) !important;
+    color: var(--mid-fg);
+    box-shadow: var(--mid-glass-shadow);
+    border: 1px solid var(--syn-nav-border);
+    padding-inline: .95rem;
+}
+:is(#library-view-menu, #user-view-overflow-menu) .MuiPaper-root {
+    background: var(--mid-glass-sheen), hsl(225 40% 9% / .98);
+    color: var(--mid-fg);
+    border-radius: var(--mid-radius);
+    border: 1px solid var(--syn-nav-border);
+    box-shadow: var(--mid-glass-shadow);
+}
+:is(#library-view-menu, #user-view-overflow-menu) .MuiMenuItem-root {
+    font: 550 .95rem/1.35 var(--syn-nav-font);
+    margin-inline: 6px;
+    border-radius: 12px;
+    min-height: 44px;
+}
+:is(#library-view-menu, #user-view-overflow-menu) .MuiMenuItem-root.Mui-selected {
+    background-color: var(--syn-nav-active);
+    color: var(--syn-nav-focus);
+}
+:is(#library-view-menu, #user-view-overflow-menu, .libraryPage.withTabs, .MuiToolbar-root:has([aria-controls="library-view-menu"])) :focus-visible {
+    outline: 3px solid var(--syn-nav-focus) !important;
+    outline-offset: -3px;
+}
+@media (pointer: coarse), (max-width: 48rem) {
+    .MuiToolbar-root:has([aria-controls="library-view-menu"]) :is(.MuiButton-root, .MuiIconButton-root) {
+        min-height: 44px;
+        padding-inline: .65rem;
+    }
+}
+
+/* Media item More menu. Do not style arbitrary dialogs or player pickers. */
+.actionSheet:has(.actionSheetMenuItem:is([data-id="addtoplaylist"], [data-id="addtocollection"], [data-id="moremediainfo"], [data-id="editimages"], [data-id="queue"], [data-id="copy-stream"], [data-id="playallfromhere"], [data-id="removefromplaylist"])) {
+    --mid-menu-row: 44px;
+    color: var(--mid-fg) !important;
+    background: var(--mid-glass-sheen), hsl(225 40% 9% / .96) !important;
+    box-shadow: var(--mid-glass-shadow) !important;
+    border: 1px solid var(--syn-nav-border);
+    box-sizing: border-box;
+}
+.actionSheet:has(.actionSheetMenuItem:is([data-id="addtoplaylist"], [data-id="addtocollection"], [data-id="moremediainfo"], [data-id="editimages"], [data-id="queue"], [data-id="copy-stream"], [data-id="playallfromhere"], [data-id="removefromplaylist"])):not(.actionsheet-fullscreen) {
+    border-radius: 21px !important;
+}
+.actionSheet:has(.actionSheetMenuItem:is([data-id="addtoplaylist"], [data-id="addtocollection"], [data-id="moremediainfo"], [data-id="editimages"], [data-id="queue"], [data-id="copy-stream"], [data-id="playallfromhere"], [data-id="removefromplaylist"])) .actionSheetScroller {
+    box-sizing: border-box;
+    padding-inline: 6px;
+}
+.actionSheet:has(.actionSheetMenuItem:is([data-id="addtoplaylist"], [data-id="addtocollection"], [data-id="moremediainfo"], [data-id="editimages"], [data-id="queue"], [data-id="copy-stream"], [data-id="playallfromhere"], [data-id="removefromplaylist"])) .actionSheetMenuItem {
+    border-radius: 14px !important;
+    min-height: var(--mid-menu-row);
+    white-space: nowrap;
+}
+.actionSheet:has(.actionSheetMenuItem:is([data-id="addtoplaylist"], [data-id="addtocollection"], [data-id="moremediainfo"], [data-id="editimages"], [data-id="queue"], [data-id="copy-stream"], [data-id="playallfromhere"], [data-id="removefromplaylist"])) :is(.actionSheetItemText, .actionSheetTitle, .actionSheetItemAsideText) {
+    font-family: var(--syn-nav-font);
+    font-weight: 550;
+}
+.actionSheet:has(.actionSheetMenuItem:is([data-id="addtoplaylist"], [data-id="addtocollection"], [data-id="moremediainfo"], [data-id="editimages"], [data-id="queue"], [data-id="copy-stream"], [data-id="playallfromhere"], [data-id="removefromplaylist"])) .actionSheetMenuItem:is(:hover, :focus-visible) {
+    background: var(--syn-nav-active) !important;
+}
+.actionSheet:has(.actionSheetMenuItem:is([data-id="addtoplaylist"], [data-id="addtocollection"], [data-id="moremediainfo"], [data-id="editimages"], [data-id="queue"], [data-id="copy-stream"], [data-id="playallfromhere"], [data-id="removefromplaylist"])) .actionSheetMenuItem:focus-visible {
+    outline: 3px solid var(--syn-nav-focus) !important;
+    outline-offset: -3px;
+}
+.actionSheet:has(.actionSheetMenuItem:is([data-id="addtoplaylist"], [data-id="addtocollection"], [data-id="moremediainfo"], [data-id="editimages"], [data-id="queue"], [data-id="copy-stream"], [data-id="playallfromhere"], [data-id="removefromplaylist"])) .actionSheetMenuItem[data-id="delete"] {
+    color: #ffacb8 !important;
+    font-weight: 650;
+}
+@media (pointer: coarse) {
+    .actionSheet:has(.actionSheetMenuItem:is([data-id="addtoplaylist"], [data-id="addtocollection"], [data-id="moremediainfo"], [data-id="editimages"], [data-id="queue"], [data-id="copy-stream"], [data-id="playallfromhere"], [data-id="removefromplaylist"])) { --mid-menu-row: 48px; }
+}
+@media (prefers-reduced-transparency: no-preference) {
+    .actionSheet:has(.actionSheetMenuItem:is([data-id="addtoplaylist"], [data-id="addtocollection"], [data-id="moremediainfo"], [data-id="editimages"], [data-id="queue"], [data-id="copy-stream"], [data-id="playallfromhere"], [data-id="removefromplaylist"])):not(.actionsheet-fullscreen) {
+        background-color: hsl(225 40% 9% / .86) !important;
+        -webkit-backdrop-filter: var(--mid-glass-filter);
+        backdrop-filter: var(--mid-glass-filter);
+    }
+}

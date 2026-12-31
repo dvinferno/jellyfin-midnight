@@ -67,3 +67,5 @@ The mobile menu retains native links, scrolling and swipe behavior. Original Pla
 With Midnight loaded and Jellyfin Enhanced enabled, add the full contents of [enhanced-button.js](js/enhanced-button.js) to a new JavaScript Injector entry named **Midnight Enhanced**. Use plain JavaScript without script tags. Enable it, save and reload Jellyfin Web. The sliders button beside Search opens the existing Enhanced user panel. It requires the Enhanced `showEnhancedPanel` hook (checked against 12.20.0.0). The avatar menu is unchanged. Disable the entry and reload to remove it. CSS alone cannot load this script.
 
 The navigation icons use local SVG masks. The server logo, user avatar and unknown custom links keep their own artwork. Test the mobile drawer, active Cast, SyncPlay badge, keyboard focus and route changes after a web client upgrade.
+
+The header and mobile drawer hide Favorites. Hearts, library filters and saved favorites stay available. The library module styles view controls, menus, headings and media cards while preserving the guide timeline.
