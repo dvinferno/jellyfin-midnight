@@ -1,4 +1,4 @@
-/* Midnight Navigation v0.2.1 — Jellyfin 12 Modern layout.
+/* Midnight Navigation v0.3.0 — Jellyfin 12 Modern layout.
  * Retains native links, icons and built-in responsive overflow.
  * The Legacy layout gets a light styling fallback.
  */
@@ -110,5 +110,49 @@
         background: rgba(11,16,32,.96) !important;
         -webkit-backdrop-filter: none !important;
         backdrop-filter: none !important;
+    }
+}
+
+/* Server branding: keep the native name and custom icon, not a second
+   Custom Logo plugin text pseudo-element. The native server name is Jellyfin. */
+.MuiAppBar-root .MuiToolbar-root:first-of-type > .MuiStack-root >
+a.MuiButton-root:first-child:is([href="#/"], [href="#/home"], :has(.MuiButton-startIcon img))::after {
+    content: none !important;
+}
+
+/* On desktop, center the library links in the space between the server
+   brand and the right-hand actions, without positioning a link off-screen.
+   Match the Modern toolbar's real structure: Stack(ServerButton, UserViewNav).
+   Maintain the native arrangement at small widths and in the player. */
+@media (min-width: 1200px) {
+    .MuiAppBar-root .MuiToolbar-root:first-of-type >
+    .MuiStack-root:has(> a.MuiButton-root:first-child[href="#/"], > a.MuiButton-root:first-child[href="#/home"], > a.MuiButton-root:first-child .MuiButton-startIcon img) {
+        flex: 1 1 auto !important;
+        min-width: 0;
+        align-items: center;
+    }
+
+    .MuiAppBar-root .MuiToolbar-root:first-of-type >
+    .MuiStack-root:has(> a.MuiButton-root:first-child[href="#/"], > a.MuiButton-root:first-child[href="#/home"], > a.MuiButton-root:first-child .MuiButton-startIcon img) >
+    a.MuiButton-root:first-child {
+        flex-shrink: 0;
+        font-size: 14px !important;
+    }
+
+    .MuiAppBar-root .MuiToolbar-root:first-of-type >
+    .MuiStack-root:has(> a.MuiButton-root:first-child[href="#/"], > a.MuiButton-root:first-child[href="#/home"], > a.MuiButton-root:first-child .MuiButton-startIcon img) >
+    :nth-child(2) {
+        margin-inline-start: auto !important;
+    }
+
+    .MuiAppBar-root .MuiToolbar-root:first-of-type >
+    .MuiStack-root:has(> a.MuiButton-root:first-child[href="#/"], > a.MuiButton-root:first-child[href="#/home"], > a.MuiButton-root:first-child .MuiButton-startIcon img) >
+    :last-child:not(:first-child) {
+        margin-inline-end: auto !important;
+    }
+
+    .MuiAppBar-root .MuiToolbar-root:first-of-type:has(> .MuiStack-root > a.MuiButton-root:first-child[href="#/"], > .MuiStack-root > a.MuiButton-root:first-child[href="#/home"], > .MuiStack-root > a.MuiButton-root:first-child .MuiButton-startIcon img) >
+    .MuiBox-root {
+        flex: 0 0 auto !important;
     }
 }

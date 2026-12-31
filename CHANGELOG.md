@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0
+- Suppress duplicate custom logo text on the native server-brand button.
+- Center desktop library tabs between the left brand and right utility controls without changing their routes or overflow.
+- Add a homepage-only sections module with subtle translucent rows, modern headings, rounded artwork, readable metadata, and gradient progress indicators.
+- Preserve the native section order, existing media, tile sizes and featured Media Bar.
+
 ## 0.2.1
 - Lower base surface opacity from 88% to 14% for a substantially clearer glass effect.
 - Add soft inner edge highlights and a translucent reflective gradient.

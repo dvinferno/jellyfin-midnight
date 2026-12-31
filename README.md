@@ -18,13 +18,14 @@ The main branch tracks theme updates, subject to CDN and browser caching. For co
 
 - `theme.css`: CSS entry point
 - `css/variables.css`: shared colors, rounding and font stack
-- `css/navigation.css`: lightly tinted, liquid-glass rounded top navigation, hover, active and focus styles
+- `css/navigation.css`: lightly tinted, liquid-glass rounded top navigation, centered desktop links, hover, active and focus styles
+- `css/sections.css`: scoped homepage section headings, spacing, cards, text and watch progress
 
-The initial release intentionally only styles navigation. All native tab links and overflow behavior are preserved; detailed live-client compatibility still needs testing.
+The theme styles navigation and native homepage sections, preserving existing links, section order, selected content, scroll behavior and the separate Media Bar hero. Detailed live-client compatibility still needs testing.
 
 ## Debugging
 
-In the browser console, the following read-only expression should return `0.2.1` once the stylesheet has loaded:
+In the browser console, the following read-only expression should return `0.3.0` once the stylesheet has loaded:
 
 ```js
 getComputedStyle(document.documentElement).getPropertyValue("--syn-theme-version").trim()

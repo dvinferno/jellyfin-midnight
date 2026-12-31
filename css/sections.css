@@ -1,0 +1,83 @@
+/* Syntropy Midnight — Home sections v0.3.0
+ * Native Jellyfin homepage rows (Next Up, latest media, etc.).
+ * No reordering, resizing, hidden sections or Media Bar overrides.
+ */
+
+/* Section spacing and a gentle translucent surface behind the cards.
+   Target row-level sections, not outer wrappers or the featured hero. */
+#homeTab .sections .verticalSection:has(> .sectionTitleContainer, > .sectionTitle):has(.itemsContainer .card) {
+    margin-block: 12px 24px !important;
+    padding-block: 12px 8px;
+    border-radius: 20px;
+    background: linear-gradient(180deg,
+        rgba(11, 16, 32, .10),
+        rgba(11, 16, 32, .30));
+}
+
+/* Clear heading hierarchy; preserve existing heading links and chevrons. */
+#homeTab .sections .sectionTitle {
+    font-family: var(--syn-nav-font) !important;
+    font-size: clamp(1.25rem, 1.55vw, 1.65rem) !important;
+    font-weight: 600 !important;
+    letter-spacing: -.035em;
+    color: #f3f5ff;
+    text-shadow: 0 1px 4px rgba(0,0,0,.65);
+}
+
+#homeTab .sections .sectionTitleTextButton {
+    border-radius: 12px;
+}
+
+#homeTab .sections .sectionTitleTextButton:hover {
+    background-color: rgba(255, 255, 255, .06);
+}
+
+/* Round the actual media artwork, overlays, and backing shape.
+   Leave the outer card unclipped, preserving the focus ring and navigation. */
+#homeTab .sections .itemsContainer .cardScalable,
+#homeTab .sections .itemsContainer .cardPadder,
+#homeTab .sections .itemsContainer .cardContent,
+#homeTab .sections .itemsContainer .cardImageContainer,
+#homeTab .sections .itemsContainer .cardOverlayContainer,
+#homeTab .sections .itemsContainer .cardImage {
+    border-radius: 16px !important;
+}
+
+#homeTab .sections .itemsContainer .cardImageContainer {
+    overflow: hidden;
+}
+
+/* Cleaner title and episode metadata typography. */
+#homeTab .sections .itemsContainer .cardText {
+    font-family: var(--syn-nav-font);
+    letter-spacing: -.015em;
+    text-shadow: 0 1px 3px rgba(0,0,0,.70);
+}
+
+#homeTab .sections .itemsContainer .cardText-first {
+    color: #f3f5ff !important;
+    font-weight: 600;
+    margin-top: 4px;
+}
+
+#homeTab .sections .itemsContainer .cardText-secondary {
+    color: #c6cde0 !important;
+}
+
+#homeTab .sections .itemsContainer .itemProgressBarForeground {
+    background: linear-gradient(90deg, #9864f7, #22d3ee) !important;
+}
+
+#homeTab .sections .itemsContainer .cardOverlayButton:focus-visible {
+    outline: 2px solid var(--syn-nav-focus);
+}
+
+/* Keep the existing card dimensions and scroll controls on mobile. */
+@media (max-width: 600px) {
+    #homeTab .sections .itemsContainer :is(
+        .cardScalable, .cardPadder, .cardContent, .cardImageContainer,
+        .cardOverlayContainer, .cardImage
+    ) {
+        border-radius: 12px !important;
+    }
+}
