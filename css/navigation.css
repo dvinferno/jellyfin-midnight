@@ -235,3 +235,33 @@ a.MuiButton-root:first-child:is([href="#/"], [href="#/home"], :has(.MuiButton-st
         }
     }
 }
+
+/* Optional Enhanced panel shortcut, mounted by JavaScript Injector. */
+#mid-enhanced {
+    appearance: none;
+    display: inline-grid;
+    place-items: center;
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    width: 44px;
+    height: 44px;
+    flex: none;
+    align-self: center;
+    color: var(--syn-nav-text);
+    background: transparent;
+    border: 0;
+    border-radius: var(--syn-tab-radius);
+    cursor: pointer;
+}
+#mid-enhanced .mid-tune { width: 23px; height: 23px; font-size: 23px; }
+#mid-enhanced:is(:hover, :focus-visible) {
+    color: var(--syn-nav-focus);
+    background: var(--syn-nav-hover);
+}
+#mid-enhanced:focus-visible { outline: 3px solid var(--syn-nav-focus); outline-offset: -3px; }
+@media (max-width: 420px) {
+    .MuiAppBar-root .MuiToolbar-root:first-of-type:has(#mid-enhanced) .MuiIconButton-root {
+        padding-inline: 6px !important;
+    }
+}

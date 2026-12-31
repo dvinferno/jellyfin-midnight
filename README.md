@@ -61,3 +61,9 @@ The two-column detail view applies to desktop layout from 64rem. Phones retain J
 Enable **Details Banner** in Jellyfin Web display settings. The title needs available backdrop artwork. The shared desktop background and inline mobile banner fade to the same color as the home rows. This CSS cannot supply missing images.
 
 The mobile menu retains native links, scrolling and swipe behavior. Original Play, Trailer and More glyphs live in `css/icons.css`. Omit that import to use the stock icons. Toggle icons stay native. Test on both a movie and a series, including missing art, long titles and the mobile drawer in landscape.
+
+## Optional Jellyfin Enhanced toolbar shortcut
+
+With Midnight loaded and Jellyfin Enhanced enabled, add the full contents of [enhanced-button.js](js/enhanced-button.js) to a new JavaScript Injector entry named **Midnight Enhanced**. Use plain JavaScript without script tags. Enable it, save and reload Jellyfin Web. The sliders button beside Search opens the existing Enhanced user panel. It requires the Enhanced `showEnhancedPanel` hook (checked against 12.20.0.0). The avatar menu is unchanged. Disable the entry and reload to remove it. CSS alone cannot load this script.
+
+The navigation icons use local SVG masks. The server logo, user avatar and unknown custom links keep their own artwork. Test the mobile drawer, active Cast, SyncPlay badge, keyboard focus and route changes after a web client upgrade.

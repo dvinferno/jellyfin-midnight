@@ -1,4 +1,4 @@
-/* Original rounded glyphs. Leave toggles, ratings and plugin icons native. */
+/* Original rounded glyphs. Keep ratings and toggle state indicators native. */
 @supports (mask-image: url("")) or (-webkit-mask-image: url("")) {
     @media (forced-colors: none) {
         #itemDetailPage .mainDetailButtons .btnPlay .play_arrow {
@@ -24,4 +24,200 @@
         #itemDetailPage .mainDetailButtons .btnPlayTrailer .theaters::before,
         #itemDetailPage .mainDetailButtons .btnMoreCommands .more_vert::before { content: none !important; }
     }
+}
+
+/* Midnight navigation. Match routes, never button positions. Keep the
+   native SVG dimensions, currentColor, badges and accessible labels. */
+@supports (mask-image: url("")) or (-webkit-mask-image: url("")) {
+  @media (forced-colors: none) {
+    :is(.MuiAppBar-root .MuiToolbar-root:first-of-type, .MuiDrawer-paper:has(#libraries-subheader, a[href="#/home?tab=1"])) [href="#/home"] svg.MuiSvgIcon-root,
+    :is(.skinHeader:not(.osdHeader) .headerTop, .mainDrawer, .MuiAppBar-root .headerButton) .material-icons.home {
+        --mid-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M3%2010%2010.6%203.8Q12%202.6%2013.4%203.8L21%2010V19Q21%2021%2019%2021H15V15H9V21H5Q3%2021%203%2019Z%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.95%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+        background: currentColor !important;
+        fill: transparent !important;
+        -webkit-text-fill-color: transparent;
+        -webkit-mask: var(--mid-icon) center / contain no-repeat;
+        mask: var(--mid-icon) center / contain no-repeat;
+    }
+    :is(.MuiAppBar-root .MuiToolbar-root:first-of-type, .MuiDrawer-paper:has(#libraries-subheader, a[href="#/home?tab=1"])) [href="#/home?tab=1"] svg.MuiSvgIcon-root,
+    :is(.skinHeader:not(.osdHeader) .headerTop, .mainDrawer, .MuiAppBar-root .headerButton) .material-icons.favorite {
+        --mid-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%2021C9%2018%202%2014%202%208.8C2%203%209%202%2012%207C15%202%2022%203%2022%208.8C22%2014%2015%2018%2012%2021Z%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.95%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+        background: currentColor !important;
+        fill: transparent !important;
+        -webkit-text-fill-color: transparent;
+        -webkit-mask: var(--mid-icon) center / contain no-repeat;
+        mask: var(--mid-icon) center / contain no-repeat;
+    }
+    :is(.MuiAppBar-root .MuiToolbar-root:first-of-type, .MuiDrawer-paper:has(#libraries-subheader, a[href="#/home?tab=1"])) [href*="collectionType=movies"] svg.MuiSvgIcon-root,
+    :is(.skinHeader:not(.osdHeader) .headerTop, .mainDrawer, .MuiAppBar-root .headerButton) .material-icons.movie {
+        --mid-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M3%2010H21V18Q21%2021%2018%2021H6Q3%2021%203%2018ZM3%2010%202%206%2020%202%2021%206ZM7%205%2010%208.4M13%203.7%2016%207%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.95%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+        background: currentColor !important;
+        fill: transparent !important;
+        -webkit-text-fill-color: transparent;
+        -webkit-mask: var(--mid-icon) center / contain no-repeat;
+        mask: var(--mid-icon) center / contain no-repeat;
+    }
+    :is(.MuiAppBar-root .MuiToolbar-root:first-of-type, .MuiDrawer-paper:has(#libraries-subheader, a[href="#/home?tab=1"])) [href*="collectionType=boxsets"] svg.MuiSvgIcon-root,
+    :is(.skinHeader:not(.osdHeader) .headerTop, .mainDrawer, .MuiAppBar-root .headerButton) .material-icons.video_library {
+        --mid-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M7%206Q7%203%2010%203H19Q22%203%2022%206V14Q22%2017%2019%2017H10Q7%2017%207%2014ZM3%208V17Q3%2021%207%2021H17M13%207.5%2017%2010%2013%2012.5Z%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.95%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+        background: currentColor !important;
+        fill: transparent !important;
+        -webkit-text-fill-color: transparent;
+        -webkit-mask: var(--mid-icon) center / contain no-repeat;
+        mask: var(--mid-icon) center / contain no-repeat;
+    }
+    :is(.MuiAppBar-root .MuiToolbar-root:first-of-type, .MuiDrawer-paper:has(#libraries-subheader, a[href="#/home?tab=1"])) [href*="collectionType=music" i]:not([href*="musicvideos" i]) svg.MuiSvgIcon-root,
+    :is(.skinHeader:not(.osdHeader) .headerTop, .mainDrawer, .MuiAppBar-root .headerButton) .material-icons.music_note {
+        --mid-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M9%2017V5L21%203V15M9%209%2021%207M9%2017a3.5%203%200%201%201-7%200%203.5%203%200%201%201%207%200M21%2015a3.5%203%200%201%201-7%200%203.5%203%200%201%201%207%200%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.95%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+        background: currentColor !important;
+        fill: transparent !important;
+        -webkit-text-fill-color: transparent;
+        -webkit-mask: var(--mid-icon) center / contain no-repeat;
+        mask: var(--mid-icon) center / contain no-repeat;
+    }
+    :is(.MuiAppBar-root .MuiToolbar-root:first-of-type, .MuiDrawer-paper:has(#libraries-subheader, a[href="#/home?tab=1"])) [href*="collectionType=tvshows"] svg.MuiSvgIcon-root,
+    :is(.skinHeader:not(.osdHeader) .headerTop, .mainDrawer, .MuiAppBar-root .headerButton) .material-icons.tv {
+        --mid-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M5%204H19Q22%204%2022%207V15Q22%2018%2019%2018H5Q2%2018%202%2015V7Q2%204%205%204ZM8%2021H16M12%2018V21%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.95%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+        background: currentColor !important;
+        fill: transparent !important;
+        -webkit-text-fill-color: transparent;
+        -webkit-mask: var(--mid-icon) center / contain no-repeat;
+        mask: var(--mid-icon) center / contain no-repeat;
+    }
+    :is(.MuiAppBar-root .MuiToolbar-root:first-of-type, .MuiDrawer-paper:has(#libraries-subheader, a[href="#/home?tab=1"])) [href^="#/livetv"] svg.MuiSvgIcon-root,
+    :is(.skinHeader:not(.osdHeader) .headerTop, .mainDrawer, .MuiAppBar-root .headerButton) .material-icons.live_tv {
+        --mid-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M5%207H19Q22%207%2022%2010V18Q22%2021%2019%2021H5Q2%2021%202%2018V10Q2%207%205%207ZM8%203%2012%207%2016%203M10%2011%2015%2014%2010%2017Z%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.95%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+        background: currentColor !important;
+        fill: transparent !important;
+        -webkit-text-fill-color: transparent;
+        -webkit-mask: var(--mid-icon) center / contain no-repeat;
+        mask: var(--mid-icon) center / contain no-repeat;
+    }
+    :is(.MuiAppBar-root .MuiToolbar-root:first-of-type, .MuiDrawer-paper:has(#libraries-subheader, a[href="#/home?tab=1"])) [href^="#/playlists"] svg.MuiSvgIcon-root,
+    :is(.skinHeader:not(.osdHeader) .headerTop, .mainDrawer, .MuiAppBar-root .headerButton) .material-icons.queue {
+        --mid-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M3%205H20M3%2011H13M3%2017H10M16%2014%2022%2017.5%2016%2021Z%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.95%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+        background: currentColor !important;
+        fill: transparent !important;
+        -webkit-text-fill-color: transparent;
+        -webkit-mask: var(--mid-icon) center / contain no-repeat;
+        mask: var(--mid-icon) center / contain no-repeat;
+    }
+    :is(.MuiAppBar-root .MuiToolbar-root:first-of-type, .MuiDrawer-paper:has(#libraries-subheader, a[href="#/home?tab=1"])) [href^="#/books"] svg.MuiSvgIcon-root,
+    :is(.skinHeader:not(.osdHeader) .headerTop, .mainDrawer, .MuiAppBar-root .headerButton) .material-icons.book {
+        --mid-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M6%203H18Q20%203%2020%205V21H6Q4%2021%204%2019V5Q4%203%206%203ZM4%2019Q4%2017%206%2017H20M9%208H15%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.95%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+        background: currentColor !important;
+        fill: transparent !important;
+        -webkit-text-fill-color: transparent;
+        -webkit-mask: var(--mid-icon) center / contain no-repeat;
+        mask: var(--mid-icon) center / contain no-repeat;
+    }
+    :is(.MuiAppBar-root .MuiToolbar-root:first-of-type, .MuiDrawer-paper:has(#libraries-subheader, a[href="#/home?tab=1"])) [href*="collectionType=photos"] svg.MuiSvgIcon-root,
+    :is(.skinHeader:not(.osdHeader) .headerTop, .mainDrawer, .MuiAppBar-root .headerButton) .material-icons.photo {
+        --mid-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M6%203H18Q21%203%2021%206V18Q21%2021%2018%2021H6Q3%2021%203%2018V6Q3%203%206%203ZM4%2017%209%2012%2013%2016%2016%2013%2021%2018M16%208h.5%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.95%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+        background: currentColor !important;
+        fill: transparent !important;
+        -webkit-text-fill-color: transparent;
+        -webkit-mask: var(--mid-icon) center / contain no-repeat;
+        mask: var(--mid-icon) center / contain no-repeat;
+    }
+    :is(.MuiAppBar-root .MuiToolbar-root:first-of-type, .MuiDrawer-paper:has(#libraries-subheader, a[href="#/home?tab=1"])) [href*="collectionType=mixed"] svg.MuiSvgIcon-root,
+    :is(.skinHeader:not(.osdHeader) .headerTop, .mainDrawer, .MuiAppBar-root .headerButton) .material-icons.folder {
+        --mid-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M3%206Q3%204%205%204H10L13%207H19Q21%207%2021%209V18Q21%2020%2019%2020H5Q3%2020%203%2018ZM3%2010H21%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.95%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+        background: currentColor !important;
+        fill: transparent !important;
+        -webkit-text-fill-color: transparent;
+        -webkit-mask: var(--mid-icon) center / contain no-repeat;
+        mask: var(--mid-icon) center / contain no-repeat;
+    }
+    :is(.MuiAppBar-root .MuiToolbar-root:first-of-type, .MuiDrawer-paper:has(#libraries-subheader, a[href="#/home?tab=1"])) [href^="#/search"] svg.MuiSvgIcon-root,
+    :is(.skinHeader:not(.osdHeader) .headerTop, .mainDrawer, .MuiAppBar-root .headerButton) .material-icons.search {
+        --mid-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M18%2010.5a7.5%207.5%200%201%201-15%200%207.5%207.5%200%201%201%2015%200M16%2016%2021%2021%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.95%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+        background: currentColor !important;
+        fill: transparent !important;
+        -webkit-text-fill-color: transparent;
+        -webkit-mask: var(--mid-icon) center / contain no-repeat;
+        mask: var(--mid-icon) center / contain no-repeat;
+    }
+    :is(.MuiAppBar-root .MuiToolbar-root:first-of-type, .MuiDrawer-paper:has(#libraries-subheader, a[href="#/home?tab=1"])) [aria-controls="app-sync-play-menu"] svg.MuiSvgIcon-root,
+    :is(.skinHeader:not(.osdHeader) .headerTop, .mainDrawer, .MuiAppBar-root .headerButton) .material-icons.group {
+        --mid-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M15%208a3%203%200%201%201-6%200%203%203%200%201%201%206%200M6%2020Q6%2014%2012%2014T18%2020ZM5%206Q1%209%205%2012M19%206Q23%209%2019%2012M4%2015Q2%2016%202%2019M20%2015Q22%2016%2022%2019%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.95%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+        background: currentColor !important;
+        fill: transparent !important;
+        -webkit-text-fill-color: transparent;
+        -webkit-mask: var(--mid-icon) center / contain no-repeat;
+        mask: var(--mid-icon) center / contain no-repeat;
+    }
+    :is(.MuiAppBar-root .MuiToolbar-root:first-of-type, .MuiDrawer-paper:has(#libraries-subheader, a[href="#/home?tab=1"])) [aria-controls="app-remote-play-menu"] svg.MuiSvgIcon-root,
+    :is(.skinHeader:not(.osdHeader) .headerTop, .mainDrawer, .MuiAppBar-root .headerButton) .material-icons.cast {
+        --mid-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M2%208V6Q2%204%204%204H20Q22%204%2022%206V17Q22%2019%2020%2019H15M2%2011Q11%2011%2011%2020M2%2015Q7%2015%207%2020M2%2019%203%2020%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.95%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+        background: currentColor !important;
+        fill: transparent !important;
+        -webkit-text-fill-color: transparent;
+        -webkit-mask: var(--mid-icon) center / contain no-repeat;
+        mask: var(--mid-icon) center / contain no-repeat;
+    }
+    :is(.MuiAppBar-root .MuiToolbar-root:first-of-type, .MuiDrawer-paper:has(#libraries-subheader, a[href="#/home?tab=1"])) .MuiIconButton-root:has(> svg > path[d^="M3 18h18v-2"]) svg.MuiSvgIcon-root,
+    :is(.skinHeader:not(.osdHeader) .headerTop, .mainDrawer, .MuiAppBar-root .headerButton) .material-icons.menu {
+        --mid-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M3%206H21M3%2012H21M3%2018H16%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.95%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+        background: currentColor !important;
+        fill: transparent !important;
+        -webkit-text-fill-color: transparent;
+        -webkit-mask: var(--mid-icon) center / contain no-repeat;
+        mask: var(--mid-icon) center / contain no-repeat;
+    }
+    :is(.MuiAppBar-root .MuiToolbar-root:first-of-type, .MuiDrawer-paper:has(#libraries-subheader, a[href="#/home?tab=1"])) .MuiIconButton-root:has(> svg > path[d^="M20 11H7.83"]) svg.MuiSvgIcon-root,
+    :is(.skinHeader:not(.osdHeader) .headerTop, .mainDrawer, .MuiAppBar-root .headerButton) .material-icons.arrow_back {
+        --mid-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M20%2012H4M11%205%204%2012%2011%2019%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.95%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+        background: currentColor !important;
+        fill: transparent !important;
+        -webkit-text-fill-color: transparent;
+        -webkit-mask: var(--mid-icon) center / contain no-repeat;
+        mask: var(--mid-icon) center / contain no-repeat;
+    }
+    :is(.MuiAppBar-root .MuiToolbar-root:first-of-type, .MuiDrawer-paper:has(#libraries-subheader, a[href="#/home?tab=1"])) [aria-controls="user-view-overflow-menu"] svg.MuiSvgIcon-root {
+        --mid-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M6%209%2012%2015%2018%209%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.95%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+        background: currentColor !important;
+        fill: transparent !important;
+        -webkit-text-fill-color: transparent;
+        -webkit-mask: var(--mid-icon) center / contain no-repeat;
+        mask: var(--mid-icon) center / contain no-repeat;
+    }
+    :is(.skinHeader:not(.osdHeader) .headerTop, .mainDrawer, .MuiAppBar-root .headerButton) .material-icons.tune,
+    #mid-enhanced .mid-tune,
+    #jellyfinEnhancedSettingsLink .navMenuOptionIcon {
+        --mid-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M3%207H7M13%207H21M3%2017H11M17%2017H21M13%207a3%203%200%201%201-6%200%203%203%200%201%201%206%200M17%2017a3%203%200%201%201-6%200%203%203%200%201%201%206%200%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.95%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+        background: currentColor !important;
+        fill: transparent !important;
+        -webkit-text-fill-color: transparent;
+        -webkit-mask: var(--mid-icon) center / contain no-repeat;
+        mask: var(--mid-icon) center / contain no-repeat;
+    }
+    :is(.skinHeader:not(.osdHeader) .headerTop, .mainDrawer, .MuiAppBar-root .headerButton) .material-icons.casino,
+    .MuiAppBar-root #randomItemButton .material-icons {
+        --mid-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M2%208Q2%203%207%203H17Q22%203%2022%208V16Q22%2021%2017%2021H7Q2%2021%202%2016ZM7%208h1M11.5%2012h1M16%2016h1%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.95%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+        background: currentColor !important;
+        fill: transparent !important;
+        -webkit-text-fill-color: transparent;
+        -webkit-mask: var(--mid-icon) center / contain no-repeat;
+        mask: var(--mid-icon) center / contain no-repeat;
+    }
+    :is(.MuiAppBar-root .MuiToolbar-root:first-of-type, .MuiDrawer-paper:has(#libraries-subheader, a[href="#/home?tab=1"])) [aria-controls="app-remote-play-active-menu"] svg.MuiSvgIcon-root,
+    :is(.skinHeader:not(.osdHeader) .headerTop, .mainDrawer, .MuiAppBar-root .headerButton) .material-icons.cast_connected {
+        --mid-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M2%208V6Q2%204%204%204H20Q22%204%2022%206V17Q22%2019%2020%2019H15M2%2011Q11%2011%2011%2020M2%2015Q7%2015%207%2020M2%2019%203%2020M9%208H18V15H15L13%2012%209%2010Z%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.95%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+        background: currentColor !important;
+        fill: transparent !important;
+        -webkit-text-fill-color: transparent;
+        -webkit-mask: var(--mid-icon) center / contain no-repeat;
+        mask: var(--mid-icon) center / contain no-repeat;
+    }
+    :is(.MuiAppBar-root .MuiToolbar-root:first-of-type, .MuiDrawer-paper:has(#libraries-subheader, a[href="#/home?tab=1"])) [href^="#/musicvideos"] svg.MuiSvgIcon-root,
+    :is(.skinHeader:not(.osdHeader) .headerTop, .mainDrawer, .MuiAppBar-root .headerButton) .material-icons.music_video {
+        --mid-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M5%204H19Q22%204%2022%207V17Q22%2020%2019%2020H5Q2%2020%202%2017V7Q2%204%205%204ZM10%209%2015%2012%2010%2015Z%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.95%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+        background: currentColor !important;
+        fill: transparent !important;
+        -webkit-text-fill-color: transparent;
+        -webkit-mask: var(--mid-icon) center / contain no-repeat;
+        mask: var(--mid-icon) center / contain no-repeat;
+    }
+  }
 }

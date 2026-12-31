@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.0
+- Match library and toolbar glyphs across the Modern header and mobile drawer, with Legacy icon fallbacks.
+- Add an optional JavaScript Injector shortcut to Jellyfin Enhanced beside Search.
+
+
 ## 0.9.0
 - Fade desktop and mobile detail banners into the home background.
 - Reset the desktop poster card offsets and let the title row grow with its actions.
