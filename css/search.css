@@ -1,0 +1,81 @@
+/* Keep query handling, focus and result ordering native. */
+#searchPage .searchFieldsInner {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 48rem;
+    margin: clamp(.75rem, 2vh, 1.75rem) auto 1.6rem;
+    padding: 4px 1rem;
+    gap: .65rem;
+    min-height: 54px;
+    border-radius: 999px;
+    border: 1px solid var(--syn-nav-border);
+    background: var(--mid-glass-sheen), var(--mid-panel);
+    box-shadow: var(--mid-glass-shadow);
+    -webkit-backdrop-filter: var(--mid-glass-filter);
+    backdrop-filter: var(--mid-glass-filter);
+}
+#searchPage .searchFieldsInner:focus-within {
+    border-color: var(--syn-nav-focus);
+    box-shadow: 0 0 0 3px hsl(195 86% 55% / .22), var(--mid-glass-shadow);
+}
+#searchPage .searchfields-icon {
+    margin: 0;
+    align-self: center;
+    font-size: 1.45rem;
+    color: var(--mid-dim);
+}
+#searchPage .inputContainer { min-width: 0; }
+#searchPage #searchTextInput {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 44px;
+    border: 0 !important;
+    background: transparent !important;
+    color: var(--mid-fg);
+    caret-color: var(--syn-nav-focus);
+    font: 550 max(16px, 1.05rem)/1.4 var(--syn-nav-font);
+}
+#searchPage #searchTextInput::placeholder { color: var(--mid-dim); opacity: 1; }
+#searchPage .searchSuggestionsList {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: .55rem;
+}
+#searchPage .searchSuggestionsList > div { max-width: 100%; min-width: 0; }
+#searchPage .searchSuggestionsList .button-link {
+    box-sizing: border-box;
+    max-width: 100%;
+    min-height: 44px;
+    border-radius: 99px;
+    padding: .65em 1.1em !important;
+    background: var(--mid-glass-sheen), var(--mid-panel);
+    border: 1px solid var(--syn-nav-border);
+    color: var(--mid-fg);
+    font: 550 .94rem/1.5 var(--syn-nav-font);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+#searchPage .searchSuggestionsList .button-link:is(:hover,:focus-visible) {
+    background-color: var(--syn-nav-active);
+    border-color: var(--syn-nav-focus);
+}
+#searchPage .sectionTitle {
+    font: 650 clamp(1.2rem, 1.55vw, 1.7rem)/1.25 var(--syn-nav-font);
+    letter-spacing: -.025em;
+    color: var(--mid-fg);
+}
+#searchPage .cardText { font-family: var(--syn-nav-font); font-weight: 550; }
+#searchPage .cardText-secondary { color: var(--mid-dim); }
+#searchPage .card :is(.cardScalable,.cardPadder,.cardContent,.cardImageContainer,.cardOverlayContainer,.cardImage) {
+    border-radius: var(--mid-radius) !important;
+}
+#searchPage :focus-visible { outline: 3px solid var(--syn-nav-focus) !important; outline-offset: 2px; }
+@media (prefers-reduced-transparency: reduce) {
+    #searchPage .searchFieldsInner, #searchPage .searchSuggestionsList .button-link {
+        background: hsl(225 40% 9%);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+}

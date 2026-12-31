@@ -130,8 +130,7 @@
     --mid-x: max(12px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
     --mid-y: max(12px, env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px));
     position: fixed !important;
-    inset: 0 !important;
-    margin: auto !important;
+    /* Preserve Jellyfin positioning until the optional script finds the opener. */
     box-sizing: border-box;
     width: max-content !important;
     min-width: 0 !important;
@@ -175,3 +174,18 @@
     flex-shrink: 0;
     overflow-wrap: anywhere;
 }
+
+/* Keep the active sheet anchored even when Jellyfin sets inline offsets. */
+:is(.layout-mobile,.layout-desktop) .actionSheet[data-mid-side][style] {
+    position: fixed !important;
+    margin: 0 !important;
+    left: var(--mid-left) !important;
+    right: auto !important;
+    width: max-content !important;
+    max-width: calc(100vw - 32px) !important;
+    height: fit-content !important;
+    max-height: var(--mid-room) !important;
+}
+.actionSheet[data-mid-side="above"] { bottom: var(--mid-edge) !important; top: auto !important; }
+.actionSheet[data-mid-side="below"] { top: var(--mid-edge) !important; bottom: auto !important; }
+.actionSheet[data-mid-side] .actionSheetContent { min-height: 0; overflow-y: auto !important; justify-content: flex-start !important; }

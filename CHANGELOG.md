@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.0
+- Add glass playback controls, rounded state icons, search styling and shared Jellyfin Web glyphs.
+- Update the Injector script to match more Search button variants and place More menus above their opener, with a below-button fallback.
+- Remove forced centering when the Injector script is absent.
+
+
 ## 0.10.3
 - Match Cast & Crew and Guest Cast portraits and overlays to movie and TV card corners.
 

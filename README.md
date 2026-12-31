@@ -60,12 +60,18 @@ The two-column detail view applies to desktop layout from 64rem. Phones retain J
 
 Enable **Details Banner** in Jellyfin Web display settings. The title needs available backdrop artwork. The shared desktop background and inline mobile banner fade to the same color as the home rows. This CSS cannot supply missing images.
 
-The mobile menu retains native links, scrolling and swipe behavior. Original Play, Trailer and More glyphs live in `css/icons.css`. Omit that import to use the stock icons. Toggle icons stay native. Test on both a movie and a series, including missing art, long titles and the mobile drawer in landscape.
+The mobile menu retains native links, scrolling and swipe behavior. Original Play, Trailer and More glyphs live in `css/icons.css`. Omit both icon imports to use stock artwork. Test on both a movie and a series, including missing art, long titles and the mobile drawer in landscape.
 
-## Optional Jellyfin Enhanced toolbar shortcut
+## Enhanced shortcut and anchored More menus
 
-With Midnight loaded and Jellyfin Enhanced enabled, add the full contents of [enhanced-button.js](js/enhanced-button.js) to a new JavaScript Injector entry named **Midnight Enhanced**. Use plain JavaScript without script tags. Enable it, save and reload Jellyfin Web. The sliders button beside Search opens the existing Enhanced user panel. It requires the Enhanced `showEnhancedPanel` hook (checked against 12.20.0.0). The avatar menu is unchanged. Disable the entry and reload to remove it. CSS alone cannot load this script.
+With Midnight loaded and Jellyfin Enhanced enabled, add the full contents of [enhanced-button.js](js/enhanced-button.js) to a JavaScript Injector entry named **Midnight Enhanced**. Use plain JavaScript without script tags. Enable it, save and reload Jellyfin Web. Replace any older copy in that entry. This script also positions media menus above the pressed button or below it when headroom is limited. Long menus scroll. The sliders button beside Search opens the existing Enhanced user panel. It requires the Enhanced `showEnhancedPanel` hook (checked against 12.20.0.0). The avatar menu is unchanged. Disable the entry and reload to remove it. CSS alone cannot load this script.
 
 The navigation icons use local SVG masks. The server logo, user avatar and unknown custom links keep their own artwork. Test the mobile drawer, active Cast, SyncPlay badge, keyboard focus and route changes after a web client upgrade.
 
 The header and mobile drawer hide Favorites. Hearts, library filters and saved favorites stay available. The library module styles view controls, menus, headings and media cards while preserving the guide timeline.
+
+## Playback, Search and site icons
+
+The player module styles the native Jellyfin Web playback panel and leaves seeking, auto-hide and chapter previews to the client. Search uses its own input and suggestion styles. The glyph module covers known Material icon classes and selected MUI paths across the site. New plugin icons and unrecognized paths keep native artwork. Forced colors use native glyphs.
+
+On a phone and desktop, test the Search shortcut, the first and last media menus, a long cast list, Play/Pause, Mute, fullscreen, scrubbing and subtitles. If the shortcut is missing, check the enabled Injector entry, reload the page and verify that Enhanced opens from the avatar menu. No script is loaded by a CSS import.

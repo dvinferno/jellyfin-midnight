@@ -1,0 +1,83 @@
+/* One glass surface. Native opacity, seeking, thumbnail and visibility rules stay in charge. */
+:is(.layout-desktop, .layout-mobile) #videoOsdPage .videoOsdBottom-maincontrols {
+    background: linear-gradient(to top, rgb(4 7 16 / .64), rgb(4 7 16 / .59) 16%,
+        rgb(4 7 16 / .31) 51%, rgb(4 7 16 / .06) 82%, transparent);
+    padding-bottom: max(10px, env(safe-area-inset-bottom, 0px));
+}
+#videoOsdPage .videoOsdBottom-maincontrols .osdControls {
+    box-sizing: border-box;
+    min-width: 0;
+    margin-inline: clamp(6px, 1.6vw, 28px);
+    padding: clamp(8px, 1vw, 16px);
+    border-radius: clamp(18px, 2vw, 28px);
+    border: 1px solid var(--syn-nav-border);
+    background: var(--mid-glass-sheen), hsl(225 42% 8% / .62);
+    box-shadow: var(--mid-glass-shadow);
+    -webkit-backdrop-filter: var(--mid-glass-filter);
+    backdrop-filter: var(--mid-glass-filter);
+    color: var(--mid-fg);
+    font-family: var(--syn-nav-font);
+}
+#videoOsdPage .osdControls .osdTextContainer {
+    margin-bottom: .25rem;
+    min-width: 0;
+    font-weight: 550;
+    font-variant-numeric: tabular-nums;
+}
+#videoOsdPage .osdControls .osdTitle {
+    font-size: clamp(1rem, 1.35vw, 1.45rem);
+    font-weight: 650;
+    letter-spacing: -.02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+#videoOsdPage .osdControls .buttons > div[dir="ltr"] {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    max-width: 100%;
+}
+#videoOsdPage .osdControls .buttons button {
+    box-sizing: border-box;
+    flex-shrink: 0;
+    border-radius: 50%;
+    min-width: 44px;
+    min-height: 44px;
+    margin: 0;
+    padding: 8px;
+    white-space: nowrap;
+}
+#videoOsdPage .osdControls .buttons .btnPause {
+    color: var(--mid-fg);
+    background: var(--mid-glass-sheen), hsl(225 60% 22% / .65);
+    box-shadow: inset 0 0 0 1px #61c9ee, var(--mid-glass-shadow);
+}
+#videoOsdPage .osdControls .buttons button:enabled:is(:hover,:focus-visible) {
+    background-color: var(--syn-nav-hover);
+}
+#videoOsdPage .osdControls :is(.osdPositionSlider, .osdVolumeSlider) { accent-color: var(--syn-nav-focus); }
+#videoOsdPage .osdControls .mdl-slider-background-lower { background: var(--mid-accent); }
+#videoOsdPage .osdControls :focus-visible, .osdHeader :focus-visible {
+    outline: 3px solid var(--syn-nav-focus) !important;
+    outline-offset: 1px;
+}
+@media (max-width: 50em), (max-height: 30em) {
+    #videoOsdPage .videoOsdBottom-maincontrols .osdControls { padding: 6px; }
+    #videoOsdPage .osdControls .buttons { justify-content: center; }
+    #videoOsdPage .osdControls .buttons button { padding: 6px; }
+    #videoOsdPage .osdControls .buttons .material-icons { font-size: 23px; }
+    #videoOsdPage .osdControls .osdTimeText { margin: 0; }
+    #videoOsdPage .osdControls .osdVolumeSliderContainer { width: 5rem; }
+    #videoOsdPage .osdControls .osdTextContainer { font-size: .875rem; margin-bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #videoOsdPage .videoOsdBottom, .skinHeader.osdHeader { transition: none !important; }
+}
+@media (prefers-reduced-transparency: reduce) {
+    #videoOsdPage .videoOsdBottom-maincontrols .osdControls {
+        background: hsl(225 40% 9%);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+}
