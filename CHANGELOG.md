@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0
+- Hide top-bar Playlists and Requests shortcuts and center the remaining desktop links.
+- Remove shaded row panels. Update spacing, headings, artwork, captions, progress bars and reduced-motion-aware hover effects.
+- Keep Enhanced shortcuts deferred.
+
 ## 0.3.0
 - Suppress duplicate custom logo text on the native server-brand button.
 - Center desktop library tabs between the left brand and right utility controls without changing their routes or overflow.

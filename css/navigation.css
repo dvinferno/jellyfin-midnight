@@ -1,4 +1,4 @@
-/* Midnight Navigation v0.3.0 — Jellyfin 12 Modern layout.
+/* Midnight Navigation v0.4.0 — Jellyfin 12 Modern layout.
  * Retains native links, icons and built-in responsive overflow.
  * The Legacy layout gets a light styling fallback.
  */
@@ -120,39 +120,37 @@ a.MuiButton-root:first-child:is([href="#/"], [href="#/home"], :has(.MuiButton-st
     content: none !important;
 }
 
-/* On desktop, center the library links in the space between the server
-   brand and the right-hand actions, without positioning a link off-screen.
-   Match the Modern toolbar's real structure: Stack(ServerButton, UserViewNav).
-   Maintain the native arrangement at small widths and in the player. */
+/* Header only. Keep library, drawer and overflow routes available.
+   In this setup Requests is the sole Custom Tabs entry. Remove the
+   customTabButton_0 rule if replacing it with a different first tab. */
+.MuiAppBar-root .MuiToolbar-root:first-of-type :is(
+    [href="#/playlists"], [href^="#/playlists?"], [href*="collectionType=playlists"],
+    [href="#/downloads"], [href="#/requests"], [href*="jeTab=requests"],
+    [href*="jeTab=downloads"], [aria-label="Requests" i], [title="Requests" i],
+    [aria-label="Playlists" i], [title="Playlists" i]
+),
+.MuiAppBar-root .MuiToolbar-root:first-of-type .MuiStack-root:not(:has([id^="customTabButton_"]:not(#customTabButton_0)))
+    > #customTabButton_0[href="#/home?tab=2"]:not(:has(.MuiButton-startIcon)) {
+    display: none !important;
+}
+
+/* Center visible links using flexible space after the brand and after
+   the group. Hidden first/last items cannot take that space away. */
 @media (min-width: 1200px) {
-    .MuiAppBar-root .MuiToolbar-root:first-of-type >
-    .MuiStack-root:has(> a.MuiButton-root:first-child[href="#/"], > a.MuiButton-root:first-child[href="#/home"], > a.MuiButton-root:first-child .MuiButton-startIcon img) {
+    .MuiAppBar-root .MuiToolbar-root:first-of-type > .MuiStack-root:has(> a[href="#/"]) {
         flex: 1 1 auto !important;
         min-width: 0;
         align-items: center;
     }
-
-    .MuiAppBar-root .MuiToolbar-root:first-of-type >
-    .MuiStack-root:has(> a.MuiButton-root:first-child[href="#/"], > a.MuiButton-root:first-child[href="#/home"], > a.MuiButton-root:first-child .MuiButton-startIcon img) >
-    a.MuiButton-root:first-child {
+    .MuiAppBar-root .MuiToolbar-root:first-of-type > .MuiStack-root > a[href="#/"] {
         flex-shrink: 0;
-        font-size: 14px !important;
-    }
-
-    .MuiAppBar-root .MuiToolbar-root:first-of-type >
-    .MuiStack-root:has(> a.MuiButton-root:first-child[href="#/"], > a.MuiButton-root:first-child[href="#/home"], > a.MuiButton-root:first-child .MuiButton-startIcon img) >
-    :nth-child(2) {
-        margin-inline-start: auto !important;
-    }
-
-    .MuiAppBar-root .MuiToolbar-root:first-of-type >
-    .MuiStack-root:has(> a.MuiButton-root:first-child[href="#/"], > a.MuiButton-root:first-child[href="#/home"], > a.MuiButton-root:first-child .MuiButton-startIcon img) >
-    :last-child:not(:first-child) {
         margin-inline-end: auto !important;
     }
-
-    .MuiAppBar-root .MuiToolbar-root:first-of-type:has(> .MuiStack-root > a.MuiButton-root:first-child[href="#/"], > .MuiStack-root > a.MuiButton-root:first-child[href="#/home"], > .MuiStack-root > a.MuiButton-root:first-child .MuiButton-startIcon img) >
-    .MuiBox-root {
+    .MuiAppBar-root .MuiToolbar-root:first-of-type > .MuiStack-root:has(> a[href="#/"])::after {
+        content: "";
+        margin-inline-start: auto;
+    }
+    .MuiAppBar-root .MuiToolbar-root:first-of-type:has(> .MuiStack-root > a[href="#/"]) > .MuiBox-root {
         flex: 0 0 auto !important;
     }
 }

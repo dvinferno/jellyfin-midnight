@@ -21,11 +21,11 @@ The main branch tracks theme updates, subject to CDN and browser caching. For co
 - `css/navigation.css`: lightly tinted, liquid-glass rounded top navigation, centered desktop links, hover, active and focus styles
 - `css/sections.css`: scoped homepage section headings, spacing, cards, text and watch progress
 
-The theme styles navigation and native homepage sections, preserving existing links, section order, selected content, scroll behavior and the separate Media Bar hero. Detailed live-client compatibility still needs testing.
+The Modern top bar hides Playlists and Requests. The numbered Custom Tabs fallback assumes Requests is the sole custom tab (#customTabButton_0). Remove that fallback in navigation.css if you repurpose it. This styling does not revoke access. Home rows keep their configured order, content and scroll behavior. Test against your installed plugins.
 
 ## Debugging
 
-In the browser console, the following read-only expression should return `0.3.0` once the stylesheet has loaded:
+In the browser console, the following read-only expression should return `0.4.0` once the stylesheet has loaded:
 
 ```js
 getComputedStyle(document.documentElement).getPropertyValue("--syn-theme-version").trim()
