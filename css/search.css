@@ -7,7 +7,7 @@
     padding: 4px 1rem;
     gap: .65rem;
     min-height: 54px;
-    border-radius: 999px;
+    border-radius: 0;
     border: 1px solid var(--syn-nav-border);
     background: var(--mid-glass-sheen), var(--mid-panel);
     box-shadow: var(--mid-glass-shadow);
@@ -24,11 +24,48 @@
     font-size: 1.45rem;
     color: var(--mid-dim);
 }
-#searchPage .inputContainer { min-width: 0; }
+#searchPage .searchFieldsInner .inputContainer {
+    position: relative;
+    min-width: 0;
+    margin: 0 !important;
+    padding-block: 0 !important;
+}
+#searchPage .searchFieldsInner { align-items: center !important; }
+#searchPage .searchFieldsInner .searchfields-icon {
+    display: grid;
+    place-items: center;
+    width: 1.45rem;
+    height: 44px;
+    flex: none;
+    align-self: center !important;
+    margin: 0 !important;
+}
+#searchPage .inputContainer:has(#jellyseerr-search-icon) #searchTextInput {
+    padding-inline-end: 3.25rem !important;
+}
+#searchPage #jellyseerr-search-icon {
+    position: absolute !important;
+    inset: auto !important;
+    inset-block-start: 50% !important;
+    inset-inline-end: 0 !important;
+    transform: translateY(-50%) !important;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+}
+#searchPage #jellyseerr-search-icon .jellyseerr-icon {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
 #searchPage #searchTextInput {
     box-sizing: border-box;
     width: 100%;
     min-height: 44px;
+    margin: 0 !important;
+    padding-block: 0 !important;
+    border-radius: 0 !important;
     border: 0 !important;
     background: transparent !important;
     color: var(--mid-fg);

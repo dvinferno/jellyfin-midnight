@@ -75,3 +75,9 @@ The header and mobile drawer hide Favorites. Hearts, library filters and saved f
 The player module styles the native Jellyfin Web playback panel and leaves seeking, auto-hide and chapter previews to the client. Search uses its own input and suggestion styles. The glyph module covers known Material icon classes and selected MUI paths across the site. New plugin icons and unrecognized paths keep native artwork. Forced colors use native glyphs.
 
 On a phone and desktop, test the Search shortcut, the first and last media menus, a long cast list, Play/Pause, Mute, fullscreen, scrubbing and subtitles. If the shortcut is missing, check the enabled Injector entry, reload the page and verify that Enhanced opens from the avatar menu. No script is loaded by a CSS import.
+
+## Continue Watching and player menus
+
+Replace the existing Midnight JavaScript Injector entry with the complete current [script](js/enhanced-button.js) and reload. It requests up to twelve resumable videos through the current signed-in Jellyfin client. No credentials or history are stored by the script. The row links to item details and shows saved progress. It appears below Suggestions on empty Search and on Home when a visible native Continue Watching row is absent. The fallback applies even if a user omitted that Home section. No row appears when Jellyfin returns no videos. The script uses English labels.
+
+The stylesheet alone styles player menus and aligns Seerr. Verify a long subtitle list, audio selection, playback speed, a partially watched episode, and switching accounts on both desktop and mobile.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.12.0
+- Style player action sheets including subtitle, audio and playback settings.
+- Square the Search field and center the Seerr icon.
+- Add Continue Watching under empty Search suggestions and as a Home fallback through the Injector script.
+
+
 ## 0.11.0
 - Add glass playback controls, rounded state icons, search styling and shared Jellyfin Web glyphs.
 - Update the Injector script to match more Search button variants and place More menus above their opener, with a below-button fallback.

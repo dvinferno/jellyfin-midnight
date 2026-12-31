@@ -1,10 +1,122 @@
-/* Midnight 0.11 | Replace the previous JavaScript Injector entry.
+/* Midnight 0.12 | Replace the previous JavaScript Injector entry.
    No external dependencies. Menu positioning works without Enhanced. */
 (() => {
     'use strict';
     const key = Symbol.for('midnight.controls.v11');
     if (window[key]) return;
     window[key] = true;
+    // Continue Watching uses the signed-in Jellyfin client's read-only resume list.
+    // The native Home row takes priority, even if it loads after ours.
+    let host, owner, client, rail, ticket = 0, timer;
+    const visible = el => !!el?.getClientRects().length && !el.closest('.hide,[aria-hidden="true"]');
+    function destination() {
+        const search = document.querySelector('#searchPage:not(.hide) .searchSuggestions');
+        if (visible(search) && !document.getElementById('searchTextInput')?.value.trim()
+            && !search.closest('.je-search-seerr')) return search;
+        const home = document.querySelector('#homeTab .sections');
+        if (!visible(home)) return null;
+        for (const section of home.querySelectorAll('.verticalSection')) {
+            if (!visible(section) || !section.querySelector('.card')) continue;
+            const title = section.querySelector('.sectionTitle')?.textContent.trim();
+            if (/^continue watching\b/i.test(title) ||
+                (section.querySelector(':scope > h2.sectionTitle.padded-left') &&
+                 section.querySelector('[data-monitor="videoplayback,markplayed"]'))) return null;
+        }
+        return home.querySelector('.homeSectionsContainer') || home;
+    }
+    function card(item, api) {
+        const link = document.createElement('a');
+        link.className = 'mid-resume-card';
+        link.href = '#/details?id=' + encodeURIComponent(item.Id) + '&serverId=' + encodeURIComponent(api.serverId());
+        const title = item.SeriesName || item.Name || 'Video';
+        const subtitle = item.SeriesName ? item.Name : '';
+        const art = document.createElement('span');
+        art.className = 'mid-resume-art';
+        const type = item.ImageTags?.Thumb ? 'Thumb' : item.BackdropImageTags?.length ? 'Backdrop' : 'Primary';
+        if (api.getScaledImageUrl && (item.ImageTags?.[type] || item.BackdropImageTags?.length)) {
+            const img = document.createElement('img');
+            img.alt = '';
+            img.loading = 'lazy';
+            img.addEventListener('error', () => img.remove(), { once: true });
+            img.src = api.getScaledImageUrl(item.Id, { type, maxWidth: 560 });
+            art.append(img);
+        }
+        const data = item.UserData || {};
+        const pct = Math.min(100, Math.max(0, Number(data.PlayedPercentage ??
+            (item.RunTimeTicks ? 100 * data.PlaybackPositionTicks / item.RunTimeTicks : 0)) || 0));
+        const progress = document.createElement('span');
+        progress.style.width = pct + '%';
+        art.append(progress);
+        link.append(art);
+        for (const text of [title, subtitle]) {
+            if (!text) continue;
+            const label = document.createElement('span');
+            label.textContent = text;
+            link.append(label);
+        }
+        link.setAttribute('aria-label', [title, subtitle, Math.round(pct) + '% watched'].filter(Boolean).join(', '));
+        return link;
+    }
+    function syncResume() {
+        const api = window.ApiClient;
+        const user = api?.getCurrentUserId?.();
+        const target = user && api.getJSON && api.getUrl ? destination() : null;
+        if (target === host && user === owner && api === client && (!rail || rail.isConnected)) return;
+        const id = ++ticket;
+        rail?.remove();
+        rail = null;
+        host = target;
+        owner = user;
+        client = api;
+        if (!host) return;
+        (async () => {
+            const result = await api.getJSON(api.getUrl('UserItems/Resume', {
+                userId: user, mediaTypes: 'Video', limit: 12, enableUserData: true,
+                enableImageTypes: 'Primary,Backdrop,Thumb', imageTypeLimit: 1
+            }));
+            if (id !== ticket || api !== window.ApiClient || api.getCurrentUserId() !== user ||
+                target !== destination() || !result?.Items?.length) return;
+            const row = document.createElement('section');
+            row.className = 'mid-resume padded-left padded-right';
+            const heading = document.createElement('h2');
+            heading.className = 'sectionTitle';
+            heading.textContent = 'Continue Watching';
+            const list = document.createElement('div');
+            list.className = 'mid-resume-list';
+            for (const item of result.Items) if (item.Id) list.append(card(item, api));
+            if (!list.childElementCount) return;
+            row.append(heading, list);
+            if (target.matches('.searchSuggestions')) target.after(row);
+            else {
+                const first = target.querySelector(':scope > .verticalSection:not(:has(#slides-container))');
+                target.insertBefore(row, first);
+            }
+            rail = row;
+        })().catch(() => console.warn('Midnight could not load Continue Watching.'));
+    }
+    function queueResume() {
+        clearTimeout(timer);
+        timer = setTimeout(syncResume, 180);
+    }
+    window.addEventListener('hashchange', () => {
+        ++ticket;
+        host = null;
+        rail?.remove();
+        rail = null;
+        queueResume();
+    });
+    document.addEventListener('input', event => {
+        if (event.target.id === 'searchTextInput') syncResume();
+    }, true);
+    document.addEventListener('viewshow', queueResume);
+    window.addEventListener('pageshow', queueResume);
+    const watch = new MutationObserver(records => {
+        if (records.some(r => r.target.closest?.('#homeTab, #searchPage') ||
+            [...r.addedNodes].some(n => n.nodeType === 1 && (n.matches('#homeTab,#searchPage') ||
+                n.querySelector('#homeTab,#searchPage'))))) queueResume();
+    });
+    watch.observe(document.documentElement, { childList: true, subtree: true });
+    queueResume();
     const shortcut = document.createElement('button');
     shortcut.type = 'button';
     shortcut.id = 'mid-enhanced';
